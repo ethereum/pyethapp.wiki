@@ -40,6 +40,23 @@ In [13]: eth.latest
 Out[13]: <CachedBlock(#432201 4466aa6b)>
 ```
 
+Retrieving blocks
+```
+In [28]: eth.latest
+Out[28]: <CachedBlock(#433960 2dccf6e7)>
+In [29]: blockhash = eth.latest.hash
+In [30]: blockhash == eth.chain.index.get_block_by_number(433960)
+Out[30]: True
+
+In [31]: eth.chain.get(blockhash)
+Out[31]: <CachedBlock(#433960 2dccf6e7)>
+
+In [32]: raw_rlp_data = eth.chain.db.get(blockhash)
+
+In [36]: eth.latest.get_parent()
+Out[36]: <CachedBlock(#433986 ac47d1d1)>
+```
+
 Balance of the client's coinbase.
 ```
 In [54]: eth.latest.get_balance(eth.coinbase)
