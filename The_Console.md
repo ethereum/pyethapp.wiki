@@ -138,7 +138,7 @@ In [68]: eth.find_transaction(tx)
 Out[68]: {'block': <Block(#432447 cf97e384)>, 'index': 0, 'tx': <Transaction(1553)>}
 ```
 
-Now lets create a proxy call this contract.
+Now lets create a proxy to call this contract.
 The address of the created contract can be found in `tx.creates`. 
 ```
 In [69]: tx.creates.encode('hex')
@@ -170,5 +170,53 @@ Out[75]: {'block': <Block(#432458 5e1a914b)>, 'index': 0, 'tx': <Transaction(2b2
 In [76]: namereg.resolve(eth.coinbase)
 Out[76]: '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
 ```
-Note: The last output should actually start with 'alice'. FIXME!
+Note: The last output should actually start with 'alice'. FIXME! At this point it is annoying, that we don't have the logs.
 
+### Automating transactions
+Lets try to update the contract every block. We register a callback with the chainservice which gets triggered, whenever there is a new head of the chain.
+
+Let's try a simple callback first.
+```
+In [124]: def cb(blk):
+   .....:     assert blk == eth.latest
+   .....:     print('new head', blk)
+   .....:     
+In [125]: eth.chainservice.on_new_head_cbs.append(cb)
+('new head', <Block(#432673 cb5e3f0b)>)
+('new head', <Block(#432674 49ad8042)>)
+('new head', <Block(#432675 104e1f81)>)
+In [126]: eth.chainservice.on_new_head_cbs.remove(cb)
+```
+
+Ok, now we let new heads trigger a transaction and check if it was added to the next block.
+
+```
+In [33]: def cb(blk):
+    print 'new head', blk
+    #assert blk == eth.head
+    namereg.register('we are at block #%d' % blk.header.number)
+    if namereg.address in [tx.to for tx in blk.get_parent().get_transactions()]:
+        print 'namereg was called in the previous block'
+   ....:         
+
+In [34]: cb(eth.latest)
+new head <CachedBlock(#432934 957485b0)>
+
+In [35]: eth.chainservice.on_new_head_cbs.append(cb)
+
+new head <Block(#432935 0479bc93)>
+new head <Block(#432936 5af01a9d)>
+new head <Block(#432937 bd41d3ac)>
+namereg was called in the previous block
+new head <Block(#432938 c003bbf3)>
+new head <Block(#432939 50cc4401)>
+namereg was called in the previous block
+new head <Block(#432940 f9a802d5)>
+new head <Block(#432941 1805dbb0)>
+namereg was called in the previous block
+new head <Block(#432942 3aa6a7ed)>
+new head <Block(#432943 40d501dc)>
+namereg was called in the previous block
+
+In [36]: eth.chainservice.on_new_head_cbs.remove(cb)
+```
