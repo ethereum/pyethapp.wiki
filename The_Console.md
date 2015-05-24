@@ -308,3 +308,22 @@ Out[113]:
  <Peer('52.5.26.15', 30303) >]
 ```
 
+Let's check the routing table
+```
+In [115]: len(eth.services.discovery.protocol.kademlia.routing)
+Out[115]: 77
+In [117]: list(eth.services.discovery.protocol.kademlia.routing)[:5]
+Out[117]: 
+[<Node(7f25d3ea)>,
+ <Node(f6ba1f1d)>,
+ <Node(67a8b49b)>,
+ <Node(6585e5a5)>,
+ <Node(980c1003)>]
+In [118]: node = list(eth.services.discovery.protocol.kademlia.routing)[0]
+In [119]: node.pubkey.encode('hex')
+Out[119]: '7f25d3eab333a6b98a8b5ed68d962bb22c876ffcd5561fca54e3c2ef27f754df6f7fd7c9b74cc919067abac154fb8e1f8385505954f161ae440abc355855e034'
+In [120]: node.address
+Out[120]: Address(54.207.93.166:30303)
+```
+
+
