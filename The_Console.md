@@ -29,6 +29,7 @@ Type `help(eth)` for more info.
 ### Inspect the chain
 `eth.latest` and `eth.pending` refer to the latest (head of chain) and pending (not yet mined) blocks respectively. 
 
+
 ```
 In [12]: eth.latest
 Out[12]: <CachedBlock(#432199 ea119fcd)>
@@ -39,6 +40,14 @@ In [13]: eth.latest
 Out[13]: <CachedBlock(#432201 4466aa6b)>
 ```
 
+Balance of the client's coinbase.
+```
+In [54]: eth.latest.get_balance(eth.coinbase)
+Out[54]: 1606938044258990275541962092341162602488823645322492765499285L
+```
+
+
+Inspect the block header
 ```
 In [16]: eth.latest.header
 Out[16]: <BlockHeader(#432209 d1153010)>
@@ -168,9 +177,8 @@ Out[73]: {}
 In [75]: eth.find_transaction(tx)
 Out[75]: {'block': <Block(#432458 5e1a914b)>, 'index': 0, 'tx': <Transaction(2b2f)>}
 In [76]: namereg.resolve(eth.coinbase)
-Out[76]: '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+Out[76]: 'alice\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
 ```
-Note: The last output should actually start with 'alice'. FIXME! At this point it is annoying, that we don't have the logs.
 
 ### Automating transactions
 Lets try to update the contract every block. We register a callback with the chainservice which gets triggered, whenever there is a new head of the chain.
@@ -220,3 +228,29 @@ namereg was called in the previous block
 
 In [36]: eth.chainservice.on_new_head_cbs.remove(cb)
 ```
+
+Note, not every miner includes our block. Let's name them.
+
+``
+In [62]: from collections import Counter
+In [63]: miners = []
+In [76]: def cb(blk):
+   ....:         print 'new head', blk
+   ....:         namereg.register('we are at block #%d' % blk.header.number)
+   ....:         parent = blk.get_parent()
+   ....:         if namereg.address in [tx.to for tx in parent.get_transactions()]:
+   ....:             print 'namereg was called in the previous block'
+   ....:         else:
+   ....:             miners.append(parent.header.coinbase)
+
+In [89]: [(k.encode('hex'),v) for k,v in Counter(miners).items()]
+Out[89]: 
+[('54f0f931bce7a76457a93211213ac63f72028df3', 2),
+ ('4278273854a158e72fcf5e752fd5fda7238ebea8', 1),
+ ('b4e64290541cbf36159e727dfd8d873f77b42149', 1),
+ ('027b1495165fec8cfc49bdb8450ded4cbce4b12e', 4),
+ ('d95e199a7a99e0f25bfe9db41fb565f51c34a3fc', 1),
+ ('82b27dbe07d34fb96309d2306e2729b6c5d155ff', 8),
+ ('60cf7a1cf99fe2b4cd4d75060872f6c729cdb2c8', 1)]
+```
+
