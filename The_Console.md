@@ -136,11 +136,32 @@ Signature: eth.transact(to, value=0, data='', sender=None, startgas=25000, gaspr
 In [67]: tx = eth.transact(to='', data=evm_code, startgas=500000)
 In [68]: eth.find_transaction(tx)
 Out[68]: {'block': <Block(#432447 cf97e384)>, 'index': 0, 'tx': <Transaction(1553)>}
+```
+
+Now lets create a proxy call this contract.
+The address of the created contract can be found in `tx.creates`. 
+```
 In [69]: tx.creates.encode('hex')
 Out[69]: '01ac2517022e28782fbbbe01e7d614cf0b21a89e'
 In [70]: eth.new_contract?
 Signature: eth.new_contract(abi, address, sender=None)
 In [71]: namereg = eth.new_contract(abi, tx.creates)
+```
+
+The abi is used to automatically generate methods which show the args in their docstring.
+```
+In [72]: namereg.register?
+Type:           abi_method
+Signature:      namereg.register(this, *args, **kargs)
+Docstring:      register(bytes32 name)
+In [73]: namereg.resolve?
+Type:           abi_method
+Signature:      namereg.resolve(this, *args, **kargs)
+Docstring:      resolve(address addr)
+```
+
+Ok, let's interact.
+```
 In [72]: tx = namereg.register('alice')
 In [73]: eth.find_transaction(tx)
 Out[73]: {}
