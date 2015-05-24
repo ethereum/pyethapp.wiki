@@ -197,11 +197,12 @@ In [126]: eth.chainservice.on_new_head_cbs.remove(cb)
 ```
 
 Ok, now we let new heads trigger a transaction and check if it was added to the next block.
+Note: The callback is called from within add_blocks which has set `eth.chainservice.add_transaction_lock`. We need to release, otherwise we'll have a deadlock.
 
 ```
 In [33]: def cb(blk):
     print 'new head', blk
-    #assert blk == eth.head
+    eth.chainservice.add_transaction_lock.release()
     namereg.register('we are at block #%d' % blk.header.number)
     if namereg.address in [tx.to for tx in blk.get_parent().get_transactions()]:
         print 'namereg was called in the previous block'
@@ -231,11 +232,12 @@ In [36]: eth.chainservice.on_new_head_cbs.remove(cb)
 
 Note, not every miner includes our block. Let's name them.
 
-``
+```
 In [62]: from collections import Counter
 In [63]: miners = []
 In [76]: def cb(blk):
    ....:         print 'new head', blk
+   ....:         eth.chainservice.add_transaction_lock.release()
    ....:         namereg.register('we are at block #%d' % blk.header.number)
    ....:         parent = blk.get_parent()
    ....:         if namereg.address in [tx.to for tx in parent.get_transactions()]:
