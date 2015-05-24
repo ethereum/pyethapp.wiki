@@ -1,0 +1,3 @@
+Welcome to the pyethapp wiki!
+
+https://github.com/ethereum/pyethapp/wiki/The_Console
