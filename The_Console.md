@@ -256,3 +256,55 @@ Out[89]:
  ('60cf7a1cf99fe2b4cd4d75060872f6c729cdb2c8', 1)]
 ```
 
+### Networking
+
+Show the active peers
+```
+In [92]: eth.services.peermanager.peers
+Out[92]: 
+[<Peer('50.103.117.68', 30303) ++eth/v0.9.23>,
+ <Peer('52.5.26.15', 60764) ++eth/v0.9.23>,
+ <Peer('144.76.62.101', 30303) pyethapp_1f66/v0.9.18>,
+ <Peer('54.207.93.166', 30303) Geth/v0.9.23>,
+ <Peer('79.98.29.154', 30303) Geth/v0.9.21.1>,
+ <Peer('52.16.108.192', 54343) Geth/freequant>]
+```
+
+Get ping times
+```
+In [99]: for p in eth.services.peermanager.peers:
+    p2p_proto = p.protocols.values()[0]
+    print p, p2p_proto.monitor.latency()
+   ....:     
+<Peer('50.103.117.68', 30303) ++eth/v0.9.23> 0.297611525104
+<Peer('52.5.26.15', 60764) ++eth/v0.9.23> 0.25300160487
+<Peer('144.76.62.101', 30303) pyethapp_1f66/v0.9.18> 0.138624746569
+<Peer('54.207.93.166', 30303) Geth/v0.9.23> 0.425052755019
+<Peer('79.98.29.154', 30303) Geth/v0.9.21.1> 0.949464556397
+<Peer('52.16.108.192', 54343) Geth/freequant> 0.209883757666
+``` 
+
+Stop some peers
+```
+In [102]: eth.services.peermanager.peers
+Out[102]: 
+[<Peer('144.76.62.101', 30303) pyethapp_1f66/v0.9.18>,
+ <Peer('54.207.93.166', 30303) Geth/v0.9.23>,
+ <Peer('79.98.29.154', 30303) Geth/v0.9.21.1>,
+ <Peer('52.16.108.192', 54343) Geth/freequant>]
+In [103]: eth.services.peermanager.peers[0].stop()
+In [104]: eth.services.peermanager.peers[0].stop()
+In [105]: eth.services.peermanager.peers[0].stop()
+In [106]: eth.services.peermanager.peers
+Out[106]: [<Peer('52.16.108.192', 54343) Geth/freequant>, <Peer('52.5.26.15', 30303) >]
+
+In [112]: # wait a bit and it will have connected new peers
+In [113]: eth.services.peermanager.peers
+Out[113]: 
+[<Peer('52.16.108.192', 54343) Geth/freequant>,
+ <Peer('91.200.115.20', 30303) Geth/LVIV>,
+ <Peer('14.192.203.78', 30303) Geth/v0.9.20>,
+ <Peer('54.207.93.166', 30303) Geth/v0.9.23>,
+ <Peer('52.5.26.15', 30303) >]
+```
+
