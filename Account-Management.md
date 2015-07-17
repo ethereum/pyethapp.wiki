@@ -95,7 +95,7 @@ $ pyethapp --password path/to/password_file --unlock 4fecff17f25e38919f73791a8c8
 
 Internally, accounts are managed by the `accounts` service. In the following section its interface will be outlined, so that you can work with accounts from the console or your own custom services. For more detailed information refer to [the code](https://github.com/ethereum/pyethapp/blob/master/pyethapp/accounts.py).
 
-To make the following examples easy to replicate, they are executed in a [console session](asdf). In most cases, however, it is straightforward to translate them for use from a custom service.
+To make the following examples easy to replicate, they are executed in a [[console session|The_Console]]. In most cases, however, it is straightforward to translate them for use from a custom service.
 
 ### Accounts
 All available accounts can be accessed through the `accounts` service:
