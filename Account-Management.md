@@ -15,7 +15,7 @@ By default, private keys are stored in the directory `<data_dir>/keystore`. This
 ## Account management via the command line
 Accounts are created with `pyethapp account new`. The private key is generated randomly, but you will be prompted for a password to encrypt it. If desired, a (most likely) unique id can be added to the account with the `--uuid` (`-i`) flag. The account will be stored in the keystore directory, with its address as filename.
 
-```
+```console
 $ pyethapp account new  # omitting log messages
 Password to encrypt private key: 
 Repeat for confirmation: 
@@ -24,7 +24,7 @@ Account creation successful
        Id: None
 ```
 
-```
+```console
 $ pyethapp account new --uuid
 Password to encrypt private key: 
 Repeat for confirmation: 
@@ -34,25 +34,29 @@ Account creation successful
 ```
 To list all accounts known to pyethapp use `pyethapp account list`. This will show addresses and ids as well as a flag indicating if the account is locked (i.e. if the private key is still encrypted.
 
-	$ pyethapp account list
-	     Address (if known)                       Id (if any)                          Locked
-	  #1 8aa3a4f9d58950738a12ed2e19e977ffb350a806 18dc18ed-8a25-4961-8e7f-50a9b18ec4f7 yes
-	  #2 a9544551461d01e632b0bfb2ef70c8bf8ea5f06d                                      yes
-	  #3 d6aaae06717f25095eab8250369a437e549160a4                                      yes
+```console
+$ pyethapp account list
+     Address (if known)                       Id (if any)                          Locked
+  #1 8aa3a4f9d58950738a12ed2e19e977ffb350a806 18dc18ed-8a25-4961-8e7f-50a9b18ec4f7 yes
+  #2 a9544551461d01e632b0bfb2ef70c8bf8ea5f06d                                      yes
+  #3 d6aaae06717f25095eab8250369a437e549160a4                                      yes
+```
 
 Importing an unencrypted private key is possible with the `pyethapp account import` command. It expects a file containing the private key in hex encoded form as argument. Similar to creating a new account, you'll have to choose a password and can add an id.
 
-	$ pyethapp account import my_privkey.hex --uuid
-	Password to encrypt private key: 
-	Repeat for confirmation: 
-	Account creation successful
-	  Address: 87c018ef78005f118c53fa9cadf0a4fd367a77a9
-           Id: f2432c7f-e293-4015-b53c-8df686017bf6
+```console
+$ pyethapp account import my_privkey.hex --uuid
+Password to encrypt private key: 
+Repeat for confirmation: 
+Account creation successful
+  Address: 87c018ef78005f118c53fa9cadf0a4fd367a77a9
+       Id: f2432c7f-e293-4015-b53c-8df686017bf6
+```
 
 ## Unlocking accounts
 If you are going to use an account, for example to transfer ether or call contracts, you'll have to unlock it with the `--unlock` command line option. It is passed directly to `pyethapp` (thus, it works the same for all subcommands). As argument, it expects an account identifier. This can either be the account address (with or without `0x` prefix), its uuid, or a number corresponding to the entry in `pyethapp account list`. If the account can be identified, you will be asked for its password. If you fail to provide it, pyethapp will quit.
 
-```
+```console
 $ pyethapp --unlock 1 account list
 Password for account 1 (attempt 1/3): 
 Wrong password. Please try again (attempt 2/3): 
@@ -62,7 +66,7 @@ Wrong password. Please try again (attempt 2/3):
   #3 a9544551461d01e632b0bfb2ef70c8bf8ea5f06d                                      yes
 ```
 
-```
+```console
 $ pyethapp --unlock 0x8aa3a4f9d58950738a12ed2e19e977ffb350a806 account list
 Password for account 8aa3a4f9d58950738a12ed2e19e977ffb350a806 (attempt 1/3): 
      Address (if known)                       Id (if any)                          Locked
@@ -76,14 +80,14 @@ Instead of being prompted for a password when calling, e.g., `pyethapp account n
 
 > **Warning**: Storing passwords in plain text is dangerous. Use it only for testing if no real loss is possible (i.e. on a testnet).
 
-```
+```console
 $ pyethapp --password path/to/password_file account new
 Account creation successful
   Address: 4fecff17f25e38919f73791a8c8559c4afc2c7e3
        Id: None
 ```
 
-```
+```console
 $ pyethapp --password path/to/password_file --unlock 4fecff17f25e38919f73791a8c8559c4afc2c7e3 account list
      Address (if known)                       Id (if any)                          Locked
   #1 4fecff17f25e38919f73791a8c8559c4afc2c7e3                                      no
