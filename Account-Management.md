@@ -53,7 +53,22 @@ Account creation successful
        Id: f2432c7f-e293-4015-b53c-8df686017bf6
 ```
 
+`pyethapp account update` changes the password of an account. As the only argument an account identifier needs to be provided, similar to the one expected by the `--unlock` option (an address, a uuid, or an integer). Updating an account can be dangerous, as the keystore file is replaced, so double-check your backups. Here is an example of a successful password change:
+
+```console
+$ pyethapp account update b98aa6a13256ae98d470abf507141dd6415c3f99
+Password for account b98aa6a13256ae98d470abf507141dd6415c3f99 (attempt 1/3): 
+Updating account
+Address: b98aa6a13256ae98d470abf507141dd6415c3f99
+     Id: None
+New password: 
+Repeat for confirmation: 
+Account update successful
+```
+
+
 ## Unlocking accounts
+
 If you are going to use an account, for example to transfer ether or call contracts, you'll have to unlock it with the `--unlock` command line option. It is passed directly to `pyethapp` (thus, it works the same for all subcommands). As argument, it expects an account identifier. This can either be the account address (with or without `0x` prefix), its uuid, or a number corresponding to the entry in `pyethapp account list`. If the account can be identified, you will be asked for its password. If you fail to provide it, pyethapp will quit.
 
 ```console
@@ -171,3 +186,16 @@ However, the new account only exists in memory right now; it is not persistently
 	In [21]: acct_service.add_account(acct2, 'second_account')  # second argument is keystore filename
 	In [22]: acct2 in acct_service.accounts
 	Out[22]: True
+
+
+### Updating accounts
+
+Changing passwords is done by the `update_accounts` method of the account manager:
+
+```
+        In [23]: new_pw = getpass()
+        Password: 
+        In [24]: acct_service.update_account(acct2, new_pw)
+```
+
+As can be seen from the fact that there is no `old_password` parameter, the account needs to be unlocked already for this command to work.
