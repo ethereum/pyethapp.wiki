@@ -4,8 +4,10 @@
 
 To show the configuration pyethapp uses, run `pyethapp` with the `config` argument. Since the output includes each available config parameter (with default values, if not otherwise specified), this is also useful to list which configurable values are available:
 
-    $ pyethapp config
-    <Todo: output of pyethapp config>
+```console
+$ pyethapp config
+<Todo: output of pyethapp config>
+```
 
 There are two ways of altering the configuration:
 * by editing the configuration file
@@ -18,15 +20,19 @@ The configuration file is written in [YAML](http://yaml.org). It's named `config
 
 With the command line option `--Config` or `-C` (uppercase) this location can be overridden:
 
-    $ pyethapp -C ~/path/to/my_config.yaml run
+```console
+$ pyethapp -C ~/path/to/my_config.yaml run
+```
 
 
 ### Command Line Options
 
 Each configuration parameter can also be set with the command line option `-c` (lowercase) using the following syntax: `-c <some.config.value=4>` where `.` notation is used to support nested configurables. Example:
 
-    $ pyethapp -c jsonrpc.listen_port=9876 run
-    $ pyethapp -c deactivated_services=["pow",\ "peermanager"] run  # \ to escape spaces
+```console
+$ pyethapp -c jsonrpc.listen_port=9876 run
+$ pyethapp -c deactivated_services=["pow",\ "peermanager"] run  # \ to escape spaces
+```
 
 Note that the config options must be given ahead of the `run` subcommand. This is because `-c` (as well as `-C` and many other parameters) affects pyethapp in general (which updates the internal configuration object), but not any particular subcommand.
 
