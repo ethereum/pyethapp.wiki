@@ -101,7 +101,7 @@ which is processed by a greenlet
 which pop blocks from the queue and tries to add them to the chain:
 [pyethapp/eth_service.py#L228](https://github.com/ethereum/pyethapp/blob/e4ce60854785ffec4fd2b9490fd58a015287c7c0/pyethapp/eth_service.py#L228)
 
-# entering the block chain
+## Entering the Blockchain
 
 so far we had a transient block (t_block) which was not yet connected to the database, i.e. it could not access its ancestors or access state.
 
@@ -113,11 +113,13 @@ blocks.Block and blocks.BlockHeader are subclasses of rlp.Serializable
 [ethereum/blocks.py#L378](https://github.com/ethereum/pyethereum/blob/efb08554ee95aa18b08d8f5d21d76097631d2c4a/ethereum/blocks.py#L378)
 [sedes/lists.py#L89](https://github.com/ethereum/pyrlp/blob/45160b64cc13c2c4b688965aec5028bef2e67f94/rlp/sedes/lists.py#L89)
 
-on blocks.Block.__init__
+on blocks.Block init
 [ethereum/blocks.py#L404](https://github.com/ethereum/pyethereum/blob/efb08554ee95aa18b08d8f5d21d76097631d2c4a/ethereum/blocks.py#L404)
 
 the block is checked for consistency
 [ethereum/blocks.py#L436](https://github.com/ethereum/pyethereum/blob/efb08554ee95aa18b08d8f5d21d76097631d2c4a/ethereum/blocks.py#L436)
+
+## Entering the VM
 
 the transactions are executed to update the state
 [ethereum/blocks.py#L481](https://github.com/ethereum/pyethereum/blob/efb08554ee95aa18b08d8f5d21d76097631d2c4a/ethereum/blocks.py#L481)
@@ -173,9 +175,7 @@ the block with its resulting state is verified
 [ethereum/blocks.py#L497](https://github.com/ethereum/pyethereum/blob/efb08554ee95aa18b08d8f5d21d76097631d2c4a/ethereum/blocks.py#L497)
 [pyethapp/eth_service.py#L266](https://github.com/ethereum/pyethapp/blob/e4ce60854785ffec4fd2b9490fd58a015287c7c0/pyethapp/eth_service.py#L266)
 
-
-
-
+## Adding the block to the chain
 If everything worked, we are back in ChainService and add the block to the chain
 [pyethapp/eth_service.py#L279](https://github.com/ethereum/pyethapp/blob/e4ce60854785ffec4fd2b9490fd58a015287c7c0/pyethapp/eth_service.py#L279)
 [pyethapp/eth_service.py#L281](https://github.com/ethereum/pyethapp/blob/e4ce60854785ffec4fd2b9490fd58a015287c7c0/pyethapp/eth_service.py#L281)
