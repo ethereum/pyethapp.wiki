@@ -19,7 +19,7 @@ Wait for data on the socket:
 add the (partial) message to the MultiplexedSession:
 [devp2p/peer.py#L223](https://github.com/ethereum/pydevp2p/blob/6577016a6f50ce220e20f66c2c8c1eb6dc271b9c/devp2p/peer.py#L223)
 
-try to decode packets (objects representing the equivalent to to a rpc cmd):
+try to decode packets (objects representing the equivalent to a rpc cmd):
 [devp2p/muxsession.py#L66](https://github.com/ethereum/pydevp2p/blob/6577016a6f50ce220e20f66c2c8c1eb6dc271b9c/devp2p/muxsession.py#L66)
 
 decode if there is enough data in the buffer
@@ -219,5 +219,5 @@ finally commit:
 
 Et, voilà! The block made it to the harddrive :)
 
-Next up: Code Walkthrough - from the JOSNRPC socket through the blockchain to the network.  
+Next up: Code Walkthrough - from the JSONRPC socket through the blockchain to the network.  
 
