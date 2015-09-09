@@ -144,6 +144,7 @@ However, unlocking is just as simple from here:
 
 	In [9]: from getpass import getpass
 	In [10]: pw = getpass()  # avoid typing the password in directly, as it may appear in the iPython history
+        Password: 
 	In [11]: acct1.unlock(pw)
 	In [12]: assert not acct1.locked
 	In [13]: acct1.privkey is not None and acct1.pubkey is not None  # again, don't print the private key to not compromise it
@@ -181,11 +182,12 @@ To create a new account, there is `Account.new`. Both using an existing private 
 	In [20]: acct2.locked
 	Out[20]: False  # new accounts are unlocked
 
-However, the new account only exists in memory right now; it is not persistently stored on disk. Furthermore, the account manager does not know about it. Both problems are solved by `AccountService.add_account`:
+However, the new account only exists in memory right now; it is not persistently stored on disk. Furthermore, the account manager does not know about it. Both problems are solved by setting the `path` attribute and subsequently calling `AccountService.add_account`:
 
-	In [21]: acct_service.add_account(acct2, 'second_account')  # second argument is keystore filename
-	In [22]: acct2 in acct_service.accounts
-	Out[22]: True
+        In [21]: acct2.path = os.path.join(acct_service.keystore_dir, acct2.address.encode('hex'))
+	In [22]: acct_service.add_account(acct2)
+	In [23]: acct2 in acct_service.accounts
+	Out[23]: True
 
 
 ### Updating accounts
