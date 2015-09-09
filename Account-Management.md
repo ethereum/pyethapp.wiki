@@ -184,20 +184,19 @@ To create a new account, there is `Account.new`. Both using an existing private 
 
 However, the new account only exists in memory right now; it is not persistently stored on disk. Furthermore, the account manager does not know about it. Both problems are solved by setting the `path` attribute and subsequently calling `AccountService.add_account`:
 
-        In [21]: acct2.path = os.path.join(acct_service.keystore_dir, acct2.address.encode('hex'))
-	In [22]: acct_service.add_account(acct2)
-	In [23]: acct2 in acct_service.accounts
-	Out[23]: True
+	In [21]: import os
+	In [22]: acct2.path = os.path.join(acct_service.keystore_dir, acct2.address.encode('hex'))
+	In [23]: acct_service.add_account(acct2)
+	In [24]: acct2 in acct_service.accounts
+	Out[24]: True
 
 
 ### Updating accounts
 
 Changing passwords is done by the `update_accounts` method of the account manager:
 
-```
-        In [23]: new_pw = getpass()
-        Password: 
-        In [24]: acct_service.update_account(acct2, new_pw)
-```
+	In [23]: new_pw = getpass()
+	Password: 
+	In [24]: acct_service.update_account(acct2, new_pw)
 
 As can be seen from the fact that there is no `old_password` parameter, the account needs to be unlocked already for this command to work.
