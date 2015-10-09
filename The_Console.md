@@ -1,23 +1,59 @@
-The ipython console allows to introspect and interact with the running client. 
+PyEthApp contains an embedded IPython console that you can use to interact with the running client.
 
 ## Invocation
 
-- Start the client (with logs turned off e.g. `pyethapp -l:error run`, if you get distracted by logs in the console)
-- Wait three seconds
-- hit `CTRL-z`
+* From within the running client:
 
-Now you should see:
+  Press `Ctrl-C`, followed by the `Return` key.
+
+* From the command line:
+
+  Add the option `--console` to the end of the `run` subcommand.
+
+  For example `pyethapp run` becomes `pyethapp run --console`
+
+In both cases you should see the following:
 ```
 Entering Console
-Tip: use loglevel `-l:error` to avoid logs
->> help(eth)
-Python 2.7.9 (default, Jan  1 2015, 17:29:49) 
+Tip:
+	use `lastlog(n)` to see n lines of log-output. [default 10]
+	use `lasterr(n)` to see n lines of stderr.
+	use `help(eth)` for help on accessing the live chain.
+
+
+Python 2.7.10 (default, Aug 13 2015, 14:32:11)
+Type "copyright", "credits" or "license" for more information.
 ...
 ```
 
-At this point the client is still running and interacting with other peers. 
+The client continues to run in the background.
 
-You can leave the console by hitting `CRTL-d`. Note that currently the client will exit after leaving the console.
+You can leave the console by hitting `CRTL-d`. Due to current limitations in the implementation leaving the console will also exit the entire client.
+
+## Accessing logs
+
+Entering the console redirects the log handler to an in-memory buffer enabling you to work with the console without being overwhelmed by log messages.
+
+To access this buffer you can use the `lastlog(n=10, prefix=None, level=None)` function that is available in the namespace of the console.
+
+### Examples
+
+```python
+lastlog()
+# prints the last 10 log lines.
+
+lastlog(20)
+# prints the last 20 log lines.
+
+lastlog(level="INFO")
+# print all INFO log lines
+
+lastlog(prefix="app")
+# print all log lines beginning with `app`
+
+# Combine all three
+lastlog(n=100, level="DEBUG", prefix="app")
+```
 
 ## The `eth` object
 
@@ -30,18 +66,18 @@ Type `help(eth)` for more info.
 `eth.latest` and `eth.pending` refer to the latest (head of chain) and pending (not yet mined) blocks respectively. 
 
 
-```
+```python
 In [12]: eth.latest
 Out[12]: <CachedBlock(#432199 ea119fcd)>
 ```
 wait a few seconds, and you should see, a new latest block
-```
+```python
 In [13]: eth.latest
 Out[13]: <CachedBlock(#432201 4466aa6b)>
 ```
 
 Retrieving blocks
-```
+```python
 In [28]: eth.latest
 Out[28]: <CachedBlock(#433960 2dccf6e7)>
 In [29]: blockhash = eth.latest.hash
@@ -58,14 +94,14 @@ Out[36]: <CachedBlock(#433986 ac47d1d1)>
 ```
 
 Balance of the client's coinbase.
-```
+```python
 In [54]: eth.latest.get_balance(eth.coinbase)
 Out[54]: 1606938044258990275541962092341162602488823645322492765499285L
 ```
 
 
 Inspect the block header
-```
+```python
 In [16]: eth.latest.header
 Out[16]: <BlockHeader(#432209 d1153010)>
 
@@ -99,7 +135,7 @@ Out[29]:
 ```
 
 Get Transactions:
-```
+```python
 In [36]: eth.latest.get_transactions()
 Out[36]: [<Transaction(ba4a)>, <Transaction(d5bd)>]
 
@@ -127,7 +163,7 @@ Out[49]:
 ```
 
 ### Creating Transactions
-```
+```python
 In [53]: eth.transact?
 Signature: eth.transact(to, value=0, data='', sender=None, startgas=25000, gasprice=10000000000000)
 In [55]: tx = eth.transact('d63b635a458b99f7e900477e2d261d5d13e45d59', value=100)
@@ -138,7 +174,7 @@ Out[59]: True
 ```
 
 ### Creating Contracts
-```
+```python
 In [60]: code ="""
    ....: contract NameReg  {
    ....:        event AddressRegistered(bytes32 indexed name, address indexed account);
@@ -166,7 +202,7 @@ Out[68]: {'block': <Block(#432447 cf97e384)>, 'index': 0, 'tx': <Transaction(155
 
 Now lets create a proxy to call this contract.
 The address of the created contract can be found in `tx.creates`. 
-```
+```python
 In [69]: tx.creates.encode('hex')
 Out[69]: '01ac2517022e28782fbbbe01e7d614cf0b21a89e'
 In [70]: eth.new_contract?
@@ -175,7 +211,7 @@ In [71]: namereg = eth.new_contract(abi, tx.creates)
 ```
 
 The abi is used to automatically generate methods which show the args in their docstring.
-```
+```python
 In [72]: namereg.register?
 Type:           abi_method
 Signature:      namereg.register(this, *args, **kargs)
@@ -187,7 +223,7 @@ Docstring:      resolve(address addr)
 ```
 
 Ok, let's interact.
-```
+```python
 In [72]: tx = namereg.register('alice')
 In [73]: eth.find_transaction(tx)
 Out[73]: {}
@@ -201,7 +237,7 @@ Out[76]: 'alice\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\
 Lets try to update the contract every block. We register a callback with the chainservice which gets triggered, whenever there is a new head of the chain.
 
 Let's try a simple callback first.
-```
+```python
 In [124]: def cb(blk):
    .....:     assert blk == eth.latest
    .....:     print('new head', blk)
@@ -216,7 +252,7 @@ In [126]: eth.chainservice.on_new_head_cbs.remove(cb)
 Ok, now we let new heads trigger a transaction and check if it was added to the next block.
 Note: The callback is called from within add_blocks which has set `eth.chainservice.add_transaction_lock`. We need to release, otherwise we'll have a deadlock.
 
-```
+```python
 In [33]: def cb(blk):
     print 'new head', blk
     eth.chainservice.add_transaction_lock.release()
@@ -249,7 +285,7 @@ In [36]: eth.chainservice.on_new_head_cbs.remove(cb)
 
 Note, not every miner includes our block. Let's name them.
 
-```
+```python
 In [62]: from collections import Counter
 In [63]: miners = []
 In [76]: def cb(blk):
@@ -276,7 +312,7 @@ Out[89]:
 ### Networking
 
 Show the active peers
-```
+```python
 In [92]: eth.services.peermanager.peers
 Out[92]: 
 [<Peer('50.103.117.68', 30303) ++eth/v0.9.23>,
@@ -288,7 +324,7 @@ Out[92]:
 ```
 
 Get ping times
-```
+```python
 In [99]: for p in eth.services.peermanager.peers:
     p2p_proto = p.protocols.values()[0]
     print p, p2p_proto.monitor.latency()
@@ -302,7 +338,7 @@ In [99]: for p in eth.services.peermanager.peers:
 ``` 
 
 Stop some peers
-```
+```python
 In [102]: eth.services.peermanager.peers
 Out[102]: 
 [<Peer('144.76.62.101', 30303) pyethapp_1f66/v0.9.18>,
@@ -326,7 +362,7 @@ Out[113]:
 ```
 
 Let's check the routing table
-```
+```python
 In [115]: len(eth.services.discovery.protocol.kademlia.routing)
 Out[115]: 77
 In [117]: list(eth.services.discovery.protocol.kademlia.routing)[:5]
@@ -342,5 +378,4 @@ Out[119]: '7f25d3eab333a6b98a8b5ed68d962bb22c876ffcd5561fca54e3c2ef27f754df6f7fd
 In [120]: node.address
 Out[120]: Address(54.207.93.166:30303)
 ```
-
 
