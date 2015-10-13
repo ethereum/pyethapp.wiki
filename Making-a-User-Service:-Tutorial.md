@@ -75,3 +75,48 @@ Compile and push this contract; we'll assume the address is `0x6acc9a6876739e919
 An exercise for the reader is to replace the `fetchId` argument with a `recipientAddress` argument, and instead of making a log, parse the HTTP GET response to get the USD price of ether (possibly using a different API that is more convenient), and then divide 5 by that value, and use that result, plus the `recipientAddress` parameter that got passed through the callback chain, to send the `recipientAddress` exactly 5 dollars worth of ether (a practical application of this is USD-denominated recurring payments).
 
 Now, let us get to the meat of the task: writing the service that does the HTTP GET fetching.
+
+The entire code is available at [https://github.com/ethereum/pyethapp/blob/develop/examples/urlfetcher.py](https://github.com/ethereum/pyethapp/blob/develop/examples/urlfetcher.py); feel free to simply copy it into your `contrib` directory, but we will nevertheless go through how the code works. First, the `on_start` method.
+
+    # Called once on startup
+    def on_start(_app):
+        print 'Starting URL translator service'
+        global app, my_nonce, chainservice
+        app = _app
+        chainservice = app.services.chain
+        my_nonce = chainservice.chain.head.get_nonce(my_address)
+
+In the code, we had initialized some global variables: `app`, representing an object for the entire pyethapp application, `chainservice`, a service that provides access to the chain, and `my_nonce`, the contract nonce. The `on_start` method is called with `app` as an argument; from this we get the app and the chainservice. From the chainservice, we use `chainservice.chain` to get the blockchain object, and `chainservice.chain.head` to get the last block in the chain. From there, we can use all of the methods available to blocks (use `dir(chainservice.chain.head)` to get a listing), including `get_nonce` to get the nonce of an account.
+
+Now, the start of the `on_block` method:
+
+    # Called every block
+    def on_block(blk):
+        global my_nonce, chainservice
+        for receipt in blk.get_receipts():
+            for _log in receipt.logs:
+                # Get all logs to the proxy contract address of the right type
+                if _log.address == my_contract_address:
+                    log = ct.listen(_log)
+                    if log and log["_event_type"] == "GetRequest":
+                         < ..... continued later ..... >
+
+The `on_block` method is called every time a block is added to the chain; from that block, we get the list of receipts, from each receipt the list of logs, then filter them just to get logs that are connected to the proxy contract address. Then, we use the `ct` object, which is of the `ContractTranslator` type. We initiated it further up in the code, with:
+
+    # ContractTranslator object for the main proxy contract
+    ct = ethereum.abi.ContractTranslator([{"constant": false, "type": "function", "name": "get(string)", "outputs": [{"type": "int256", "name": "out"}], "inputs": [{"type": "string", "name": "url"}]}, {"inputs": [{"indexed": false, "type": "string", "name": "url"}, {"indexed": false, "type": "address", "name": "callback"}, {"indexed": false, "type": "uint256", "name": "responseId"}, {"indexed": false, "type": "uint256", "name": "fee"}], "type": "event", "name": "GetRequest(string,address,uint256,uint256)"}])
+    # ContractTranslator object for the contract that is used for testing the main contract
+    ct2 = ethereum.abi.ContractTranslator([{"constant": false, "type": "function", "name": "callback(bytes,uint256)", "outputs": [], "inputs": [{"type": "bytes", "name": "response"}, {"type": "uint256", "name": "responseId"}]}])
+
+A `ContractTranslator` accepts the ABI declaration of a contract, and returns an object that you can use to "interpret" a log, checking if the log is of the right format and if it is parsing the log topics and data into arguments, as well as encoding function arguments and decoding function return values. It is used in the backend of `pyethereum.tester`; in general, the methods are:
+
+* `ct.listen(log)` - converts a log into human-readable form if possible
+* `ct.encode('function_name', [arg1, arg2, arg3])` - converts function arguments into transaction data using the [contract ABI](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI)
+* `ct.decode(bytes)` - returns a list of output arguments. In practice, this one is used much less outside of the `pyethereum.tester` environment because transaction outputs are not logged and are less light-client friendly and so relying on them for applications is discouraged.
+
+The output of `ct.listen` looks something like this:
+
+    {'fetchId': 15, '_event_type': 'LogResponse', 'response': 'test'}
+
+Hence, ContractTranslators are a great way of interpreting log output of contracts inside of pyethereum, and you may want to get acquainted with them.
+
