@@ -1,6 +1,10 @@
 # WORK IN PROGRESS 
 
-**Note: this tutorial assumes that you have already installed pyethapp, and running `pyethapp run` on the command line works**
+### Prerequisites
+
+This tutorial assumes that you have already installed pyethapp, and running `pyethapp run` on the command line works; if you have not done this, see [this tutorial](https://github.com/ethereum/pyethapp/wiki/Getting-Started) for instructions. The tutorial also assumes that you know how to use the console to send transactions and create contracts; if you do not, see [this tutorial](https://github.com/ethereum/pyethapp/wiki/The_Console).
+
+### Tutorial
 
 One of pyethapp's most powerful distinguishing features is its ability to easily create built-in user services: scripts written in python that run alongside pyethapp, and run code on startup and every time you receive a new block. This allows you to create "server daemons" for applications that require periodic automated support, such as [RANDAO](https://github.com/randao/randao), data feeds, "[decentralized dropbox](https://blog.ethereum.org/2014/08/16/secret-sharing-erasure-coding-guide-aspiring-dropbox-decentralizer/)" apps, alarm clocks, decentralized cloud computing services, etc.
 
@@ -54,7 +58,7 @@ First, determine a seed to generate a private key and an address; for this examp
 
 This contract does several things. First, it contains a `get` method with the right signature, which other contracts can call. It enforces a minimum fee of 7 finney, which covers gas costs for your return transaction plus a bit more to spare. It then generates a callback ID for the request; the complicated `sha3` formula for generating the callback ID is used so that if the blockchain forks and a different set of messages is made and/or in a different order then the new IDs will not match up. It is expected that contracts calling `get` use these IDs as a way of keeping track which function call is a callback to which request; in the future we may well see high-level programming languages for Ethereum that abstract this logic away into something that looks more like nodejs-style callbacks or promises. Finally, it logs the request data (along with the callback ID and the fee paid for the request), passes along the fee to the account that will be returning the callback, and returns the callback ID to the contract that sent the request so that the contract can store it for future use.
 
-Compile the contract, and push it to the blockchain; from here we'll assume that the contract's address is `0xd53096b3cf64d4739bb774e0f055653e7f2cd710`. Now, just for our own testing purposes, we'll create a caller contract:
+Compile the contract, and push it to the blockchain (see "Creating Contracts" in [this tutorial](https://github.com/ethereum/pyethapp/wiki/The_Console) for how to do this); from here we'll assume that the contract's address is `0xd53096b3cf64d4739bb774e0f055653e7f2cd710`. Now, just for our own testing purposes, we'll create a caller contract:
 
     event LogResponse(response:string, fetchId:uint256)
     data cbids[]
