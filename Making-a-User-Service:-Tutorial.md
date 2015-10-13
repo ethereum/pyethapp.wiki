@@ -1,3 +1,5 @@
+# WORK IN PROGRESS 
+
 **Note: this tutorial assumes that you have already installed pyethapp, and running `pyethapp run` on the command line works**
 
 One of pyethapp's most powerful distinguishing features is its ability to easily create built-in user services: scripts written in python that run alongside pyethapp, and run code on startup and every time you receive a new block. This allows you to create "server daemons" for applications that require periodic automated support, such as [RANDAO](https://github.com/randao/randao), data feeds, "[decentralized dropbox](https://blog.ethereum.org/2014/08/16/secret-sharing-erasure-coding-guide-aspiring-dropbox-decentralizer/)" apps, alarm clocks, decentralized cloud computing services, etc.
