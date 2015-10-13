@@ -52,7 +52,7 @@ First, determine a seed to generate a private key and an address; for this examp
             send(0xb3cd4c2512402047ef4ddeb1ab9f8df400ce2d3f, self.balance)
             return(self.nextResponseId)
 
-This contract does several things. First, it contains a `get` method with the right signature, which other contracts can call. It enforces a minimum fee of 7 finney, which covers gas costs for your return transaction plus a bit more to spare. It then generates a callback ID for the request; the complicated `sha3` formula for generating the callback ID is used so that if the blockchain forks and a different set of messages is made and/or in a different order then the new IDs will not match up. It is expected that contracts calling `get` use these IDs as a way of keeping track which function call is a callback to which request; in the future we may well see high-level programming languages for Ethereum that abstract this logic away into something that looks more like nodejs-style callbacks or promises. Finally, it logs the request data, passes along the fee to the account that will be returning the callback, and returns the callback ID to the contract that sent the request so that the contract can store it for future use.
+This contract does several things. First, it contains a `get` method with the right signature, which other contracts can call. It enforces a minimum fee of 7 finney, which covers gas costs for your return transaction plus a bit more to spare. It then generates a callback ID for the request; the complicated `sha3` formula for generating the callback ID is used so that if the blockchain forks and a different set of messages is made and/or in a different order then the new IDs will not match up. It is expected that contracts calling `get` use these IDs as a way of keeping track which function call is a callback to which request; in the future we may well see high-level programming languages for Ethereum that abstract this logic away into something that looks more like nodejs-style callbacks or promises. Finally, it logs the request data (along with the callback ID and the fee paid for the request), passes along the fee to the account that will be returning the callback, and returns the callback ID to the contract that sent the request so that the contract can store it for future use.
 
 Compile the contract, and push it to the blockchain; from here we'll assume that the contract's address is `0xd53096b3cf64d4739bb774e0f055653e7f2cd710`. Now, just for our own testing purposes, we'll create a caller contract:
 
@@ -120,3 +120,34 @@ The output of `ct.listen` looks something like this:
 
 Hence, ContractTranslators are a great way of interpreting log output of contracts inside of pyethereum, and you may want to get acquainted with them.
 
+Now, let's look at the rest of the code, which runs `if log and log["_event_type"] == "GetRequest"`:
+
+    print 'fetching: ', log["url"]
+    # Fetch the response
+    try:
+         response = make_request(log["url"])
+    except:
+         response = ''
+    print 'response: ', response
+    # Create the response transaction
+    txdata = ct2.encode('callback', [response, log["responseId"]])
+    tx = ethereum.transactions.Transaction(my_nonce, 60 * 10**9, min(100000 + log["fee"] / (60 * 10**9), 2500000), log["callback"], 0, txdata).sign(my_privkey)
+    print 'txhash: ', tx.hash.encode('hex')
+    print 'tx: ', rlp.encode(tx).encode('hex')
+    # Increment the nonce so the next transaction is also valid
+    my_nonce += 1
+    # Send it
+    success = chainservice.add_transaction(tx, broadcast_only=True)
+    assert success
+    print 'sent tx'
+
+The most important piece of the service is the single line `response = make_request(log["url"])`: make an HTTP request containing the URL from the log, and set the response to be the response of the HTTP request. If the request fails, set the response to ''. Then, we use `ct2.encode` to encode the response, and the callback ID from the request log, into transaction data, and then create a transaction. The transaction's arguments are:
+
+* The current nonce
+* A standard gas fee of 60 shannon
+* An amount of gas that scales with the fee paid; the more you pay the more gas the service sends along with the transaction
+* The address to send the callback to
+* A value of zero
+* The transaction data that we encoded earlier
+
+Then, we increment the `my_nonce` value so that the next transaction is sent with a nonce one higher, and use `chainservice.add_transaction(tx, broadcast_only=True)` to broadcast the transaction. Using `broadcast_only=True` is required in order for this to work; otherwise, you may get a (silent) error with the transaction failing because the service is running while the blockchain is "syncing" the last block.
