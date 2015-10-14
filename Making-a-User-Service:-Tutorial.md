@@ -133,8 +133,6 @@ The output of `ct.listen` looks something like this:
 
     {'fetchId': 15, '_event_type': 'LogResponse', 'response': 'test'}
 
-Hence, ContractTranslators are a great way of interpreting log output of contracts inside of pyethereum, and you may want to get acquainted with them.
-
 Now, let's look at the rest of the code, which runs `if log and log["_event_type"] == "GetRequest"`:
 
     print 'fetching: ', log["url"]
@@ -217,17 +215,26 @@ After a few seconds you should see output like this:
 Now, for convenience take the txhash above and set it to the `response_txhash` variable:
 
     > response_txhash = 'e9e40253ba0cf1d308b4aa3f65ba573c85e8677abf8a4d68ad33fdb0e0237dfa'.decode('hex')
+
+We then use `eth.chain.index.get_transaction` to retrieve the block and index that the transaction is at.
+
     > tx, blk, index = eth.chain.index.get_transaction(response_txhash)
     
-We can look at the output:
+We can take a quick look at the output:
 
     > tx, blk, index
     Out[37]: (<Transaction(e9e4)>, <Block(#381276 800a964f)>, 0)
 
-Now, create a ContractTranslator and get and interpret the log from that transaction:
+Now, create a ContractTranslator, get the receipt associated with the transaction (by using `blk.get_receipts()` to get the list of receipts of the block the transaction is in and then using the `index` provided to get the correct receipt), and then use the ContractTranslator's `listen` method to convert the log into human-readable form.
 
     > ct = ethereum.abi.ContractTranslator(response_abi)
     > ct.listen(blk.get_receipts()[index].logs[0])
     {'fetchId': 19, '_event_type': 'LogResponse', 'response': '{\n  "symbol": "eth",\n  "position": "4",\n  "market_cap": {\n    "usd": "43716923.7072",\n    "eur": "38379743.07640649",\n    "cny": "277400930.5224298",\n    "cad": "56888963.970950484",\n    "rub": "2754379969.3105283",\n    "btc": "174982.560604"\n  },\n  "price": {\n    "usd": "0.591439",\n    "eur": "0.5192331696850001",\n    "cny": "3.752911116210001",\n    "cad": "0.7696413450170001",\n    "rub": "37.263549136710004",\n    "btc": "0.00236731"\n  },\n  "supply": "73916200",\n  "volume": {\n    "usd": "363197",\n    "eur": "318856.094255",\n    "cny": "2304626.6118300003",\n    "cad": "472629.34569100005",\n    "rub": "22883187.03333",\n    "btc": "1453.74"\n  },\n  "change": "-2.44",\n  "timestamp": 1444802709.433\n}'}
 
-And there we have the output of the GET request to the ether price API.
+And there we go: the output of the GET request to the ether price API.
+
+### Further exercises
+
+* Add a feature that allows you to specify not just a URL, but also a path to descend down a JSON object, and then use that to get a particular number (eg. the ETH/USD price) from the API.
+* Write a string parser in serpent or solidity to convert the string returned by the API into a number.
+* Write a contract which uses this to implement on-demand USD-denominated salary payments: an employee earning $5000 per month (ie. $0.001901 per second) can call the contract in order to immediately receive `(t - tp) * 0.001901 / p` ether, where `t` is the current block timestamp, `tp` is the previous time that employee withdrew, and `p` is the ether price.
