@@ -168,3 +168,68 @@ The most important piece of the service is the single line `response = make_requ
 * The transaction data that we encoded earlier
 
 Then, we increment the `my_nonce` value so that the next transaction is sent with a nonce one higher, and use `chainservice.add_transaction(tx, broadcast_only=True)` to broadcast the transaction. Using `broadcast_only=True` is required in order for this to work; otherwise, you may get a (silent) error with the transaction failing because the service is running while the blockchain is "syncing" the last block.
+
+Now, with both contracts on chain, we can use the pyethapp console to try this out. We'll use the ether price API at `https://coinmarketcap-nexuist.rhcloud.com/api/eth`.
+
+    > responder = "6acc9a6876739e9190d06463196e27b6d37405c6"
+    > proxy = "d53096b3cf64d4739bb774e0f055653e7f2cd710"
+    > proxy_abi = [{"constant": false, "type": "function", "name": "call(address,bytes,uint256)", "outputs": [], "inputs": [{"type": "address", "name": "fetcher"}, {"type": "bytes", "name": "url"}, {"type": "uint256", "name": "fetchId"}]}, {"constant": false, "type": "function", "name": "callback(bytes,uint256)", "outputs": [], "inputs": [{"type": "bytes", "name": "response"}, {"type": "uint256", "name": "responseId"}]}, {"inputs": [{"indexed": false, "type": "string", "name": "response"}, {"indexed": false, "type": "uint256", "name": "fetchId"}], "type": "event", "name": "LogResponse(string,uint256)"}]
+    > t = c.call(proxy, "https://coinmarketcap-nexuist.rhcloud.com/api/eth", 123, startgas=500000, value=7 * 10**15)
+
+After a few seconds you should see output like this:
+
+    {'url': 'https://coinmarketcap-nexuist.rhcloud.com/api/eth', 'callback': '6acc9a6876739e9190d06463196e27b6d37405c6', 'fee': 7000000000000000, 'responseId': 99851078186838221073812119751183997484609581204551773443199447993715518157603L, '_event_type': 'GetRequest'}
+    fetching:  https://coinmarketcap-nexuist.rhcloud.com/api/eth
+    response:  {
+      "symbol": "eth",
+      "position": "4",
+      "market_cap": {
+        "usd": "43716923.7072",
+        "eur": "38379743.07640649",
+        "cny": "277400930.5224298",
+        "cad": "56888963.970950484",
+        "rub": "2754379969.3105283",
+        "btc": "174982.560604"
+      },
+      "price": {
+        "usd": "0.591439",
+        "eur": "0.5192331696850001",
+        "cny": "3.752911116210001",
+        "cad": "0.7696413450170001",
+        "rub": "37.263549136710004",
+        "btc": "0.00236731"
+      },
+      "supply": "73916200",
+      "volume": {
+        "usd": "363197",
+        "eur": "318856.094255",
+        "cny": "2304626.6118300003",
+        "cad": "472629.34569100005",
+        "rub": "22883187.03333",
+        "btc": "1453.74"
+      },
+      "change": "-2.44",
+      "timestamp": 1444802709.433
+    }
+
+    txhash:  e9e40253ba0cf1d308b4aa3f65ba573c85e8677abf8a4d68ad33fdb0e0237dfa
+    tx:  f9038b09850df847580083034e5a946acc9a6876739e9190d06463196e27b6d37405c680b903249305414a0000000000000000000000000000000000000000000000000000000000000040dcc1b51da247e3cccba7f319ace046ec81e00c321977043b0c749703fdad332300000000000000000000000000000000000000000000000000000000000002c07b0a20202273796d626f6c223a2022657468222c0a202022706f736974696f6e223a202234222c0a2020226d61726b65745f636170223a207b0a2020202022757364223a202234333731363932332e37303732222c0a2020202022657572223a202233383337393734332e3037363430363439222c0a2020202022636e79223a20223237373430303933302e35323234323938222c0a2020202022636164223a202235363838383936332e393730393530343834222c0a2020202022727562223a2022323735343337393936392e33313035323833222c0a2020202022627463223a20223137343938322e353630363034220a20207d2c0a2020227072696365223a207b0a2020202022757364223a2022302e353931343339222c0a2020202022657572223a2022302e35313932333331363936383530303031222c0a2020202022636e79223a2022332e373532393131313136323130303031222c0a2020202022636164223a2022302e37363936343133343530313730303031222c0a2020202022727562223a202233372e323633353439313336373130303034222c0a2020202022627463223a2022302e3030323336373331220a20207d2c0a202022737570706c79223a20223733393136323030222c0a202022766f6c756d65223a207b0a2020202022757364223a2022333633313937222c0a2020202022657572223a20223331383835362e303934323535222c0a2020202022636e79223a2022323330343632362e36313138333030303033222c0a2020202022636164223a20223437323632392e3334353639313030303035222c0a2020202022727562223a202232323838333138372e3033333333222c0a2020202022627463223a2022313435332e3734220a20207d2c0a2020226368616e6765223a20222d322e3434222c0a20202274696d657374616d70223a20313434343830323730392e3433330a7d1ca04f76b8f659df5d014d66184ec73476cd4d85781d2214829ec47a5fb6f4bcfb34a076985228148bc695f712615ace21643e7528a2f8312e617bdb9136cbfcbfda76
+    sent tx
+
+Now, for convenience take the txhash above and set it to the `response_txhash` variable:
+
+    > response_txhash = 'e9e40253ba0cf1d308b4aa3f65ba573c85e8677abf8a4d68ad33fdb0e0237dfa'.decode('hex')
+    > tx, blk, index = eth.chain.index.get_transaction(response_txhash)
+    
+We can look at the output:
+
+    > tx, blk, index
+    Out[37]: (<Transaction(e9e4)>, <Block(#381276 800a964f)>, 0)
+
+Now, create a ContractTranslator and get and interpret the log from that transaction:
+
+    > ct = ethereum.abi.ContractTranslator(response_abi)
+    > ct.listen(blk.get_receipts()[index].logs[0])
+    {'fetchId': 19, '_event_type': 'LogResponse', 'response': '{\n  "symbol": "eth",\n  "position": "4",\n  "market_cap": {\n    "usd": "43716923.7072",\n    "eur": "38379743.07640649",\n    "cny": "277400930.5224298",\n    "cad": "56888963.970950484",\n    "rub": "2754379969.3105283",\n    "btc": "174982.560604"\n  },\n  "price": {\n    "usd": "0.591439",\n    "eur": "0.5192331696850001",\n    "cny": "3.752911116210001",\n    "cad": "0.7696413450170001",\n    "rub": "37.263549136710004",\n    "btc": "0.00236731"\n  },\n  "supply": "73916200",\n  "volume": {\n    "usd": "363197",\n    "eur": "318856.094255",\n    "cny": "2304626.6118300003",\n    "cad": "472629.34569100005",\n    "rub": "22883187.03333",\n    "btc": "1453.74"\n  },\n  "change": "-2.44",\n  "timestamp": 1444802709.433\n}'}
+
+And there we have the output of the GET request to the ether price API.
