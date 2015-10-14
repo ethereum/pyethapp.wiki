@@ -1,5 +1,3 @@
-# WORK IN PROGRESS 
-
 ### Prerequisites
 
 This tutorial assumes that:
@@ -69,7 +67,7 @@ This contract does several things. First, it contains a `get` method with the ri
 
 It is expected that contracts calling `get` use these IDs as a way of keeping track which function call is a callback to which request; in the future we may well see high-level programming languages for Ethereum that abstract this logic away into something that looks more like nodejs-style callbacks or promises. Finally, it logs the request data (along with the callback ID and the fee paid for the request), passes along the fee to the account that will be returning the callback, and returns the callback ID to the contract that sent the request so that the contract can store it for future use.
 
-Compile the contract, and push it to the blockchain (see "Creating Contracts" in [this tutorial](https://github.com/ethereum/pyethapp/wiki/The_Console) for how to do this); from here we'll assume that the contract's address is `0xd53096b3cf64d4739bb774e0f055653e7f2cd710`.
+Compile the contract, and push it to the blockchain (see "Creating Contracts" in [this tutorial](https://github.com/ethereum/pyethapp/wiki/The_Console) for how to do this in detail; for quick reference the one-liner to compile the contract, push it and retrieve the contract address is `t = eth.transact(to='', data=serpent.compile('proxy_contract.se'), startgas=500000); t.creates.encode('hex')`); from here we'll assume that the contract's address is `0xd53096b3cf64d4739bb774e0f055653e7f2cd710`.
 
 Now, just for our own testing purposes, we'll create a caller contract:
 
