@@ -13,11 +13,13 @@ One of pyethapp's most powerful distinguishing features is its ability to easily
 
 User services are stored in the `contrib` sub-folder of the pyethapp data directory (eg. `~/.config/pyethapp/contrib` on Ubuntu); **if this folder does not yet exist, then create it**. To add a new service, in that directory create a python script with any name, as long as that name does not conflict with another python module (eg. `helloworld.py` is fine, `math.py` is not). Now, let us create our first service. In a file called `helloworld.py` in the `contrib` directory, put the following:
 
-    import sys
+```python
+import sys
     
-    def on_start(app):
-        print "Hello, world!"
-        sys.exit()
+def on_start(app):
+    print "Hello, world!"
+    sys.exit()
+```
 
 Now, do `pyethapp run` on the command line. It should start up, and then quit in about five seconds. The last lines of the output should look something like this:
 
