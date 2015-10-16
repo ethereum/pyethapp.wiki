@@ -29,12 +29,14 @@ Now, do `pyethapp run` on the command line. It should start up, and then quit in
 
 Now, let's make the service not quit immediately, and instead add an `on_block` method. Let's put the following into `helloworld.py`:
 
-    count = 0
+```python
+count = 0
 
-    def on_block(blk):
-        global count
-        count += 1
-        print "Total number of blocks seen this run: %d" % count
+def on_block(blk):
+    global count
+    count += 1
+    print "Total number of blocks seen this run: %d" % count
+```
 
 When you run pyethapp and start syncing, you should eventually see something like this:
 
@@ -55,15 +57,17 @@ Now, let's use this to do something interesting. What we are going to do is crea
 
 First, determine a seed to generate a private key and an address; for this example we will use `qwufqhwiufyqwiugxqwqcwrqwrcqr` as our seed. The privkey is `c7283d309fbac6fd65d2d9664c04dc71bbbdeb945b359501e912ab007da4fd27` and the address is `0xb3cd4c2512402047ef4ddeb1ab9f8df400ce2d3f`. Now, we will write a contract in serpent as follows:
 
-    event GetRequest(url:string, callback:address, responseId:uint256, fee:uint256)
-    data nextResponseId
+```python
+event GetRequest(url:string, callback:address, responseId:uint256, fee:uint256)
+data nextResponseId
 
-    def get(url:string):
-        if msg.value >= 7 * 10**15:
-            self.nextResponseId = sha3(block.prevhash + sha3(url:str) + msg.sender + msg.value * 2**160)
-            log(type=GetRequest, url, msg.sender, self.nextResponseId, msg.value)
-            send(0xb3cd4c2512402047ef4ddeb1ab9f8df400ce2d3f, self.balance)
-            return(self.nextResponseId)
+def get(url:string):
+    if msg.value >= 7 * 10**15:
+        self.nextResponseId = sha3(block.prevhash + sha3(url:str) + msg.sender + msg.value * 2**160)
+        log(type=GetRequest, url, msg.sender, self.nextResponseId, msg.value)
+        send(0xb3cd4c2512402047ef4ddeb1ab9f8df400ce2d3f, self.balance)
+        return(self.nextResponseId)
+```
 
 This contract does several things. First, it contains a `get` method with the right signature, which other contracts can call. It enforces a minimum fee of 7 finney, which covers gas costs for your return transaction plus a bit more to spare. It then generates a callback ID for the request; the complicated `sha3` formula for generating the callback ID ensures that if the blockchain forks and a different set of messages is made and/or in a different order then the new IDs will all be different from the old IDs, so there is no risk that a response that you make to one request will be accidentally matched with a different request.
 
@@ -73,19 +77,21 @@ Compile the contract, and push it to the blockchain (see "Creating Contracts" in
 
 Now, just for our own testing purposes, we'll create a caller contract:
 
-    event LogResponse(response:string, fetchId:uint256)
-    data cbids[]
+```python
+event LogResponse(response:string, fetchId:uint256)
+data cbids[]
 
-    extern main: [get:[string]:int256]
+extern main: [get:[string]:int256]
 
-    def callback(response:str, responseId:uint256):
-        if self.cbids[responseId] and msg.sender == 0xb3cd4c2512402047ef4ddeb1ab9f8df400ce2d3f:
-            log(type=LogResponse, response, self.cbids[responseId])
+def callback(response:str, responseId:uint256):
+    if self.cbids[responseId] and msg.sender == 0xb3cd4c2512402047ef4ddeb1ab9f8df400ce2d3f:
+        log(type=LogResponse, response, self.cbids[responseId])
 
-    def call(fetcher:address, url:str, fetchId:uint256):
-        log(type=LogResponse, text("cow"), 0)
-        x = fetcher.get(url, value=msg.value)
-        self.cbids[x] = fetchId
+def call(fetcher:address, url:str, fetchId:uint256):
+    log(type=LogResponse, text("cow"), 0)
+    x = fetcher.get(url, value=msg.value)
+    self.cbids[x] = fetchId
+```
 
 Compile and push this contract to the blockchain; we'll assume the address is `0x6acc9a6876739e9190d06463196e27b6d37405c6`. This contract is meant for demonstration purposes, so it does not do much interesting; we `call` it supplying (i) the address of our proxy contract, (ii) a URL, and (iii) any number, and upon receiving the callback, and confirming that it comes from the correct address (ie. the one controlled by our service), it creates a `LogResponse` containing the HTTP GET response and the number.
 
@@ -95,35 +101,41 @@ Now, let us get to the meat of the task: writing the service that does the HTTP 
 
 The entire code is available at [https://github.com/ethereum/pyethapp/blob/develop/examples/urlfetcher.py](https://github.com/ethereum/pyethapp/blob/develop/examples/urlfetcher.py); feel free to simply copy it into your `contrib` directory, but we will nevertheless go through how the code works. First, the `on_start` method.
 
-    # Called once on startup
-    def on_start(_app):
-        print 'Starting URL translator service'
-        global app, my_nonce, chainservice
-        app = _app
-        chainservice = app.services.chain
-        my_nonce = chainservice.chain.head.get_nonce(my_address)
+```python
+# Called once on startup
+def on_start(_app):
+    print 'Starting URL translator service'
+    global app, my_nonce, chainservice
+    app = _app
+    chainservice = app.services.chain
+    my_nonce = chainservice.chain.head.get_nonce(my_address)
+```
 
 In the code, we had initialized some global variables: `app`, representing an object for the entire pyethapp application, `chainservice`, a service that provides access to the chain, and `my_nonce`, the contract nonce. The `on_start` method is called with `app` as an argument; from this we get the app and the chainservice. From the chainservice, we use `chainservice.chain` to get the blockchain object, and `chainservice.chain.head` to get the last block in the chain. From there, we can use all of the methods available to blocks (use `dir(chainservice.chain.head)` to get a listing), including `get_nonce` to get the nonce of an account.
 
 Now, the start of the `on_block` method:
 
-    # Called every block
-    def on_block(blk):
-        global my_nonce, chainservice
-        for receipt in blk.get_receipts():
-            for _log in receipt.logs:
-                # Get all logs to the proxy contract address of the right type
-                if _log.address == my_contract_address:
-                    log = ct.listen(_log)
-                    if log and log["_event_type"] == "GetRequest":
-                         < ..... continued later ..... >
+```python 
+# Called every block
+def on_block(blk):
+    global my_nonce, chainservice
+    for receipt in blk.get_receipts():
+        for _log in receipt.logs:
+            # Get all logs to the proxy contract address of the right type
+            if _log.address == my_contract_address:
+                log = ct.listen(_log)
+                if log and log["_event_type"] == "GetRequest":
+                    < ..... continued later ..... >
+```
 
 The `on_block` method is called every time a block is added to the chain; from that block, we get the list of receipts, from each receipt the list of logs, then filter them just to get logs that are connected to the proxy contract address. Then, we use the `ct` object, which is of the `ContractTranslator` type. We initiated it further up in the code, with:
 
-    # ContractTranslator object for the main proxy contract
-    ct = ethereum.abi.ContractTranslator([{"constant": false, "type": "function", "name": "get(string)", "outputs": [{"type": "int256", "name": "out"}], "inputs": [{"type": "string", "name": "url"}]}, {"inputs": [{"indexed": false, "type": "string", "name": "url"}, {"indexed": false, "type": "address", "name": "callback"}, {"indexed": false, "type": "uint256", "name": "responseId"}, {"indexed": false, "type": "uint256", "name": "fee"}], "type": "event", "name": "GetRequest(string,address,uint256,uint256)"}])
-    # ContractTranslator object for the contract that is used for testing the main contract
-    ct2 = ethereum.abi.ContractTranslator([{"constant": false, "type": "function", "name": "callback(bytes,uint256)", "outputs": [], "inputs": [{"type": "bytes", "name": "response"}, {"type": "uint256", "name": "responseId"}]}])
+```python
+# ContractTranslator object for the main proxy contract
+ct = ethereum.abi.ContractTranslator([{"constant": false, "type": "function", "name": "get(string)", "outputs": [{"type": "int256", "name": "out"}], "inputs": [{"type": "string", "name": "url"}]}, {"inputs": [{"indexed": false, "type": "string", "name": "url"}, {"indexed": false, "type": "address", "name": "callback"}, {"indexed": false, "type": "uint256", "name": "responseId"}, {"indexed": false, "type": "uint256", "name": "fee"}], "type": "event", "name": "GetRequest(string,address,uint256,uint256)"}])
+# ContractTranslator object for the contract that is used for testing the main contract
+ct2 = ethereum.abi.ContractTranslator([{"constant": false, "type": "function", "name": "callback(bytes,uint256)", "outputs": [], "inputs": [{"type": "bytes", "name": "response"}, {"type": "uint256", "name": "responseId"}]}])
+```
 
 A `ContractTranslator` accepts the ABI declaration of a contract, and returns an object that you can use to "interpret" a log, checking if the log is of the right format and if it is parsing the log topics and data into arguments, as well as encoding function arguments and decoding function return values. It is used in the backend of `pyethereum.tester`; in general, the methods are:
 
@@ -137,24 +149,26 @@ The output of `ct.listen` looks something like this:
 
 Now, let's look at the rest of the code, which runs `if log and log["_event_type"] == "GetRequest"`:
 
-    print 'fetching: ', log["url"]
-    # Fetch the response
-    try:
-         response = make_request(log["url"])
-    except:
-         response = ''
-    print 'response: ', response
-    # Create the response transaction
-    txdata = ct2.encode('callback', [response, log["responseId"]])
-    tx = ethereum.transactions.Transaction(my_nonce, 60 * 10**9, min(100000 + log["fee"] / (60 * 10**9), 2500000), log["callback"], 0, txdata).sign(my_privkey)
-    print 'txhash: ', tx.hash.encode('hex')
-    print 'tx: ', rlp.encode(tx).encode('hex')
-    # Increment the nonce so the next transaction is also valid
-    my_nonce += 1
-    # Send it
-    success = chainservice.add_transaction(tx, broadcast_only=True)
-    assert success
-    print 'sent tx'
+```python
+print 'fetching: ', log["url"]
+# Fetch the response
+try:
+    response = make_request(log["url"])
+except:
+    response = ''
+print 'response: ', response
+# Create the response transaction
+txdata = ct2.encode('callback', [response, log["responseId"]])
+tx = ethereum.transactions.Transaction(my_nonce, 60 * 10**9, min(100000 + log["fee"] / (60 * 10**9), 2500000), log["callback"], 0, txdata).sign(my_privkey)
+print 'txhash: ', tx.hash.encode('hex')
+print 'tx: ', rlp.encode(tx).encode('hex')
+# Increment the nonce so the next transaction is also valid
+my_nonce += 1
+# Send it
+success = chainservice.add_transaction(tx, broadcast_only=True)
+assert success
+print 'sent tx'
+```
 
 The most important piece of the service is the single line `response = make_request(log["url"])`: make an HTTP request containing the URL from the log, and set the response to be the response of the HTTP request. If the request fails, set the response to ''. Then, we use `ct2.encode` to encode the response, and the callback ID from the request log, into transaction data, and then create a transaction. The transaction's arguments are:
 
@@ -169,10 +183,12 @@ Then, we increment the `my_nonce` value so that the next transaction is sent wit
 
 Now, with both contracts on chain, we can use the pyethapp console to try this out. We'll use the ether price API at `https://coinmarketcap-nexuist.rhcloud.com/api/eth`.
 
-    > responder = "6acc9a6876739e9190d06463196e27b6d37405c6"
-    > proxy = "d53096b3cf64d4739bb774e0f055653e7f2cd710"
-    > proxy_abi = [{"constant": false, "type": "function", "name": "call(address,bytes,uint256)", "outputs": [], "inputs": [{"type": "address", "name": "fetcher"}, {"type": "bytes", "name": "url"}, {"type": "uint256", "name": "fetchId"}]}, {"constant": false, "type": "function", "name": "callback(bytes,uint256)", "outputs": [], "inputs": [{"type": "bytes", "name": "response"}, {"type": "uint256", "name": "responseId"}]}, {"inputs": [{"indexed": false, "type": "string", "name": "response"}, {"indexed": false, "type": "uint256", "name": "fetchId"}], "type": "event", "name": "LogResponse(string,uint256)"}]
-    > t = c.call(proxy, "https://coinmarketcap-nexuist.rhcloud.com/api/eth", 123, startgas=500000, value=7 * 10**15)
+```python
+> responder = "6acc9a6876739e9190d06463196e27b6d37405c6"
+> proxy = "d53096b3cf64d4739bb774e0f055653e7f2cd710"
+> proxy_abi = [{"constant": false, "type": "function", "name": "call(address,bytes,uint256)", "outputs": [], "inputs": [{"type": "address", "name": "fetcher"}, {"type": "bytes", "name": "url"}, {"type": "uint256", "name": "fetchId"}]}, {"constant": false, "type": "function", "name": "callback(bytes,uint256)", "outputs": [], "inputs": [{"type": "bytes", "name": "response"}, {"type": "uint256", "name": "responseId"}]}, {"inputs": [{"indexed": false, "type": "string", "name": "response"}, {"indexed": false, "type": "uint256", "name": "fetchId"}], "type": "event", "name": "LogResponse(string,uint256)"}]
+> t = c.call(proxy, "https://coinmarketcap-nexuist.rhcloud.com/api/eth", 123, startgas=500000, value=7 * 10**15)
+```
 
 After a few seconds you should see output like this:
 
