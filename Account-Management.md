@@ -115,6 +115,8 @@ $ pyethapp --password path/to/password_file --unlock 4fecff17f25e38919f73791a8c8
   #2 87c018ef78005f118c53fa9cadf0a4fd367a77a9 f2432c7f-e293-4015-b53c-8df686017bf6 yes
 ```
 
+## Getting Ether
+One way to get Ether is by using the Ethereum wei faucet https://zerogox.com/ethereum/wei_faucet. Just type in your account address and enjoy some free ether.
 
 ## Account management from the inside
 
