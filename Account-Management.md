@@ -12,8 +12,8 @@ Note that it is not possible to derive the address from an encrypted private key
 ## Keystore directory
 By default, private keys are stored in the directory `<data_dir>/keystore`. This can be configured via the `accounts.keystore_dir` config entry, either as an absolute path or relative to `<data_dir>`. Every file in this directory (and any subdirectory) is considered to be a keystore file.
 
-## Import Keystore to Go-Client
-To import your Python-Client accounts, stored in the directroy `<data_dir>/keystore`, to the Go-Client. Simply copy and paste the file of the desired account inside the Python `<data_dir>/keystore` directory to the Go `<data_dir>/keystore`. This second on is usual stored in '/home/.ethereum/keystore' or '/home/.ethereum/testnet/keystore'.
+## Import Accounts to Go-Client
+To import your Ethereum Python-Client accounts, stored in the directroy `<data_dir>/keystore`, to the Ethereum Go-Client (geth) simply copy and paste the file of the desired account inside the Python `<data_dir>/keystore` directory to the Go `<data_dir>/keystore`. This second on is usual stored in '/home/.ethereum/keystore' or '/home/.ethereum/testnet/keystore', depending on the desired network.
 
 ## Account management via the command line
 Accounts are created with `pyethapp account new`. The private key is generated randomly, but you will be prompted for a password to encrypt it. If desired, a (most likely) unique id can be added to the account with the `--uuid` (`-i`) flag. The account will be stored in the keystore directory, with its address as filename.
