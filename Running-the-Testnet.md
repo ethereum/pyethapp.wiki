@@ -28,7 +28,8 @@ Let's implement an interface for the namereg-contract seen [here](https://github
 
 What we want to do in this example is to interact with our namereg-contract on the Blockchain via a html-file using some browser. So the challenge becomes, how to close the bridge between this html-file and the full node, for example the pyethapp node on our local machine.
 
-What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different options to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
-And on the other side, we need to specify in our html-file how it could become such a listener. This is most commonly done using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
+What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
+
+On the other side, we need to specify in our html-file how it could become such a listener. This is most commonly done using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
 
 ### Example Application using JSON-RPC
