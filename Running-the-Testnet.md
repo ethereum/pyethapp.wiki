@@ -14,17 +14,20 @@ An example call would look like this:
 
 `pyethapp --profile morden --data-dir '/home/user/Ethereum/pyethapp/state' run`
 
-After you did that you will automatically sync with the testnet. This step takes some time, so go ahead grab some coffee.
+After you did that you will automatically sync with the testnet. This step takes some time, so go ahead and grab some coffee.
 
-## Account Management
-### Creating an account
-### Unlocking an account
-### Get some Ether
+### Accounts, Transactions, Contracts
 
-## Sending a Transaction
++ For creating, unlocking Accounts, as well as how to get some free Ether (on the testnet) see [here](https://github.com/ethereum/pyethapp/wiki/Account-Management).
 
-## Creating a Contract
++ For how to send transactions and creating contracts see [here](https://github.com/ethereum/pyethapp/wiki/The_Console)
 
-## Interacting with the Client using web3.js
+### Example Application using web3.js
 
-## Interacting with the Client using JSON-RPC-API
+Let's implement an interface for the namereg-contract seen [here](https://github.com/ethereum/pyethapp/wiki/The_Console).
+
+What we want to do in this example is interact with our namereg-contract via a html-file some browser. So the challenge becomes, how to close the bridge between this html-file and the full node, for example the pyethapp node on our local machine.
+
+What we need to do is to open our node to potential listeners ('--rpc') and to specify in our html-file how it could become such a listener ('web3.js'). 
+
+### Example Application using JSON-RPC
