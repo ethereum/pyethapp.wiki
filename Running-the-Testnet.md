@@ -11,8 +11,9 @@ Using a testnet, allows users to access a network w/o having to have real Ethers
 To access the testnet, called Morden, use the option `--profile morden`. Additionally you need to specify a data directory in which you want to store the state of the Morden testnet using the option `--datadir '../pyethapp/state'`. Where 'state' is the newly created state folder for the Morden testnet.
 
 An example call would look like this:
-`pyethapp --profile morden --data-dir '/home/user/Ethereum/pyethapp/state' run
-`
+
+`pyethapp --profile morden --data-dir '/home/user/Ethereum/pyethapp/state' run`
+
 After you did that you will automatically sync with the testnet. This step takes some time, so go ahead grab some coffee.
 
 ## Account Management
