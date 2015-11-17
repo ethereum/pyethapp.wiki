@@ -32,17 +32,18 @@ What we need to do is to open our node to potential listeners by opening a JSON-
 
 On the other side, we need to specify in our HTML file how it could become such a listener. This is (most ordinary) done using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
 
-'''
-mkdir NameRegEx
-cd NameRegEX
-npm install web3
-cd web3
-'''
+```
+> mkdir NameRegEx
+> cd NameRegEX
+> npm install web3
+> cd web3
+```
 
 Open a Python client using the '-c jsonrpc.corsdomain="http://localhost:8000"' option.
 
 Create HTML file 
-'''
+
+```
 <script type="text/javascript" src="../dist/web3.js"></script>
 <script type="text/javascript">
 
@@ -51,6 +52,6 @@ Create HTML file
     web3.setProvider(new web3.providers.HttpProvider("http://localhost:4000"));
 
 </script>
-'''
+```
 
 ### Example Application using JSON-RPC
