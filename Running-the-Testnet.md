@@ -18,3 +18,7 @@ Go grab some coffee and if possible a croissant as this step takes some time.
 ## Sending a Transaction
 
 ## Creating a Contract
+
+## Interacting with the Client using web3.js
+
+## Interacting with the Client using JSON-RPC-API
