@@ -4,11 +4,13 @@ This guide assumes that you already installed the pyethapp, if not see the [Gett
 
 ### Introduction 
 
-Using a testnet, allows users to access a network w/o having to have real Ethers. It is therefore also practical to use for contract-testing/developing purposes. Lastly the main advantage the testnet has over it's own private chain, is that one does not have to mine to get transactions and contracts on the chain. Usually there are already a few nodes in the network doing this for you w/o having hefty mining power. So you still can start mining and will get some Ether every now and then even on a mortal machine.
+Using a testnet, allows users to access a network w/o having to have real Ethers. It is therefore practical to use for contract-testing/developing purposes. Compared to its own private chain, the main advantage the testnet has, is that one does not have to mine to get transactions and contracts on the chain. Usually there are already a few nodes in the network doing this for you w/o having hefty mining power. So you still can start mining and will get some Ether every now and then even on a mortal machine.
 
 ### Getting started
 
-To access the testnet, called Morden, use the option `--profile morden`. Additionally you need to specify a data directory in which you want to store the state of the Morden testnet using the option `--datadir '../pyethapp/state'`. Where 'state' is the newly created state folder for the Morden testnet.
+To access the testnet, called morden network, use the option `--profile morden`.
+Additionally one has to set the state data directory. Where the state is the underlying blockchain/database of the network in use. Hence the live network will have a different state than the testnet.
+Create a new folder to store the state of the morden network and specifiy the data directory to this folder using the option `--datadir '../pyethapp/state'`. Where 'state' is the newly created state folder for the morden network. 
 
 An example call would look like this:
 
@@ -24,7 +26,9 @@ After you did that you will automatically sync with the testnet. This step takes
 
 ### Example Application using web3.js
 
-Let's implement an interface for the namereg-contract seen [here](https://github.com/ethereum/pyethapp/wiki/The_Console).
+Having the advantages of a testnet in place, it only makes sense to start developing and deploying contracts on it.
+
+So let's implement an interface for the namereg-contract seen [here](https://github.com/ethereum/pyethapp/wiki/The_Console#creating-contracts).
 
 What we want to do in this example is to interact with our namereg-contract on the Blockchain via a HTML file using some browser. So the challenge becomes, how to close the bridge between this HTML file and the full node, for example the pyethapp node on our local machine.
 
