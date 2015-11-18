@@ -32,7 +32,7 @@ So let's implement an interface for the namereg-contract seen [here](https://git
 
 What we want to do in this example is to interact with our namereg-contract on the Blockchain via a HTML file using some browser. So the challenge becomes, how to close the bridge between this HTML file and the full node, for example the pyethapp node on our local machine.
 
-What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
+What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client-node has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
 
 On the other side, we need to specify in our HTML file how it could become such a listener. This is (most ordinary) done using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
 
@@ -42,11 +42,7 @@ On the other side, we need to specify in our HTML file how it could become such 
 > npm install web3
 > cd web3
 ```
-
-Open a Python client using the '-c jsonrpc.corsdomain="http://localhost:8000"' option.
-
-Create HTML file 
-
+How to use web3.js see [here](https://github.com/ethereum/web3.js/tree/master#usage). Where you need to change the port to the default Python endpoint, i.e. 4000. Your JS part in your HTML file should look somewhat similar to this:
 ```
 <script type="text/javascript" src="../dist/web3.js"></script>
 <script type="text/javascript">
@@ -57,5 +53,12 @@ Create HTML file
 
 </script>
 ```
+See [here](https://github.com/ethereum/web3.js/tree/master/example) for more examples.
+
+Open a Python client using the '-c jsonrpc.corsdomain="http://localhost:8000"' option.
+
+Create HTML file 
+
+
 
 ### Example Application using JSON-RPC
