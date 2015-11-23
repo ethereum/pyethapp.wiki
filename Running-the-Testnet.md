@@ -32,7 +32,7 @@ So let's implement an interface for the namereg-contract seen [here](https://git
 
 What we want to do in this example is to interact with our namereg-contract on the Blockchain via a HTML file using some browser. So the challenge becomes, how to close the bridge between this HTML file and the full node, for example the pyethapp node on our local machine.
 
-What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client-node has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
+What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. This can be done using the `--rpc` option. Each client-node has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
 
 On the other side, we need to specify in our HTML file how it could become such a listener. This is (most ordinary) done using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
 
@@ -55,10 +55,38 @@ How to use web3.js see [here](https://github.com/ethereum/web3.js/tree/master#us
 ```
 See [here](https://github.com/ethereum/web3.js/tree/master/example) for more examples.
 
-Open a Python client using the '-c jsonrpc.corsdomain="http://localhost:8000"' option.
+Now we opened our node to every listener and specified how our HTML file can listen to the open rpc-port, our HTML file should now be able using the respective default endpoint to connect to the client. But wait, most browsers won't allow this and returning an error similar to this (from the chrome browser):
+
+_XMLHttpRequest cannot load http://localhost:8545/. Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. Origin 'http://localhost:8000' is therefore not allowed access._
+
+Mozilla [writes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS) the following: 
+> A resource makes a cross-origin HTTP request when it requests a resource from a different domain than the one which served itself. For example, an HTML page served from http://domain-a.com makes an <img> src request for http://domain-b.com/image.jpg. Many pages on the web today load resources like CSS stylesheets, images and scripts from separate domains. 
+> For security reasons, browsers restrict cross-origin HTTP requests initiated from within scripts.
+
+Well it's true we made by requesting data from http://localhost:8000 to the default endpoint (http://localhost:4000) we made a cross-origin HTTP request.
+
+To allow the cross-origin HTTP request we need to mitigate the possible sources to our node. This can be done using the `-c jsonrpc.corsdomain='http://localhost:8000'` command. Opening our node specifically to `http://localhost:8000`
+
+Since we want to have a nice looking interface we use the [css-file](https://github.com/ethereum/dapp-styles#css) from the dapp-styles package. In your NameReg directory type:
+```
+> git clone https://github.com/ethereum/dapp-styles#css
+```
+Then one needs to link again the css-file in our html-file. This should look somewhat similar to:
+```
+<link rel="stylesheet" type="text/css" href="dapp-styles-master/dist/dapp-styles.css">
+<script type="text/javascript" src="../dist/web3.js"></script>
+<script type="text/javascript">
+
+    var Web3 = require('web3');
+    var web3 = new Web3();
+    web3.setProvider(new web3.providers.HttpProvider("http://localhost:4000"));
+
+</script>
+```
+  
+Open a Python client using the `-c jsonrpc.corsdomain="http://localhost:8000"` option.
 
 Create HTML file 
-
 
 
 ### Example Application using JSON-RPC
