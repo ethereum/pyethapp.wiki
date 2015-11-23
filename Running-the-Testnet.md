@@ -4,7 +4,7 @@ This guide assumes that you already installed the pyethapp, if not see the [Gett
 
 ### Introduction 
 
-Using a testnet, allows users to access a network w/o having to have real Ethers. It is therefore practical to use for contract-testing/developing purposes. Compared to its own private chain, the main advantage the testnet has, is that one does not have to mine to get transactions and contracts on the chain. Usually there are already a few nodes in the network doing this for you w/o having hefty mining power. So you still can start mining and will get some Ether every now and then even on a mortal machine.
+Using a testnet, allows users to access a network w/o having to have real Ethers. It is therefore practical to use for contract-testing/developing purposes. It's easily accessible through all clients and has a relatively small state size. Compared to its own private chain, the main advantage the testnet has, is that one normally does not have to mine to get transactions and contracts on the chain. Usually there are already a few nodes in the network doing this for you w/o having hefty mining power. So you still can start mining and will get some Ether every now and then even on a mortal machine.
 
 ### Getting started
 
@@ -28,17 +28,17 @@ After you did that you will automatically sync with the testnet. This step takes
 
 Having the advantages of a testnet in place, it only makes sense to start developing and deploying contracts on it.
 
-So let's implement an interface for the namereg-contract seen [here](https://github.com/ethereum/pyethapp/wiki/The_Console#creating-contracts).
+So let's implement an interface for the roulette-contract seen [here](https://github.com/howardpmarks/Dapps/blob/master/PyCasino/web3.js/roulette.sol).
 
-What we want to do in this example is to interact with our namereg-contract on the Blockchain via a HTML file using some browser. So the challenge becomes, how to close the bridge between this HTML file and the full node, for example the pyethapp node on our local machine.
+What we want to do in this example is to interact with our roulette-contract on the Blockchain via a HTML file using some browser. So the challenge becomes, how to close the bridge between this HTML file and the full node, for example the pyethapp node on our local machine.
 
-What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. This can be done using the `--rpc` option. Each client-node has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
+What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client-node has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
 
-On the other side, we need to specify in our HTML file how it could become such a listener. This is (most ordinary) done using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
+On the other side, we need to specify in our HTML file how it could become such a listener. The best way to interact from a HTML file with a Ethereum node is by using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
 
 ```
-> mkdir NameRegEx
-> cd NameRegEX
+> mkdir PyCasino
+> cd PyCasino
 > npm install web3
 > cd web3
 ```
@@ -57,7 +57,7 @@ See [here](https://github.com/ethereum/web3.js/tree/master/example) for more exa
 
 Now we opened our node to every listener and specified how our HTML file can listen to the open rpc-port, our HTML file should now be able using the respective default endpoint to connect to the client. But wait, most browsers won't allow this and returning an error similar to this (from the chrome browser):
 
-_XMLHttpRequest cannot load http://localhost:8545/. Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. Origin 'http://localhost:8000' is therefore not allowed access._
+_XMLHttpRequest cannot load http://localhost:4000/. Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. Origin 'http://localhost:8000' is therefore not allowed access._
 
 Mozilla [writes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS) the following: 
 > A resource makes a cross-origin HTTP request when it requests a resource from a different domain than the one which served itself. For example, an HTML page served from http://domain-a.com makes an <img> src request for http://domain-b.com/image.jpg. Many pages on the web today load resources like CSS stylesheets, images and scripts from separate domains. 
