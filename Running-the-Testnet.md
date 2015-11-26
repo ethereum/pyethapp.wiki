@@ -4,7 +4,7 @@ This guide assumes that you already installed the pyethapp, if not see the [Gett
 
 ### Introduction 
 
-Using a testnet, allows users to access a network w/o having to have real Ethers. It is therefore practical to use for contract-testing/developing purposes. It's easily accessible through all clients and has a relatively small state size. Compared to its own private chain, the main advantage the testnet has, is that one normally does not have to mine to get transactions and contracts on the chain. Usually there are already a few nodes in the network doing this for you w/o having hefty mining power. So you still can start mining and will get some Ether every now and then even on a mortal machine.
+Using a testnet, allows users to access a network w/o having to have real Ethers. It is therefore practical to use for contract-testing/developing purposes. It's easily accessible through all clients and has a relatively small state size. Compared to a private chain, the main advantage the testnet has, is that one normally does not have to mine to get transactions and contracts on the chain. Usually there are already a few nodes in the network doing this for you w/o having hefty mining power. So you still can start mining and will get some Ether every now and then even on a mortal machine.
 
 ### Getting started
 
@@ -16,7 +16,7 @@ An example call would look like this:
 
 `pyethapp --profile morden --data-dir '/home/user/Ethereum/pyethapp/state' run`
 
-After you did that you will automatically sync with the testnet. This step takes some time, so go ahead and grab some coffee.
+After you did that you will automatically sync with the testnet. This step takes some time, so go ahead and grab a coffee.
 
 ### Accounts, Transactions, Contracts
 
@@ -34,7 +34,7 @@ What we want to do in this example is to interact with our roulette-contract on 
 
 What we need to do is to open our node to potential listeners by opening a JSON-RPC endpoint. Each client-node has a different default [endpoint](https://github.com/ethereum/wiki/wiki/JSON-RPC#json-rpc-endpoint) and different [options](https://github.com/ethereum/wiki/wiki/JSON-RPC#go) to open them. The Python client opens this endpoint by [default](https://github.com/ethereum/wiki/wiki/JSON-RPC#python).
 
-On the other side, we need to specify in our HTML file how it could become such a listener. The best way to interact from a HTML file with a Ethereum node is by using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master).
+On the other side, we need to specify in our HTML file how it could become such a listener. The best way to interact from a HTML file with a Ethereum node is by using the Ethereum compatible JavaScript API - [web3.js](https://github.com/ethereum/web3.js/tree/master). To install web3.js execute the following code on your command line:
 
 ```
 > mkdir PyCasino
@@ -42,7 +42,7 @@ On the other side, we need to specify in our HTML file how it could become such 
 > npm install web3
 > cd web3
 ```
-How to use web3.js see [here](https://github.com/ethereum/web3.js/tree/master#usage). Where you need to change the port to the default Python endpoint, i.e. 4000. Your JS part in your HTML file should look somewhat similar to this:
+See [here](https://github.com/ethereum/web3.js/tree/master#usage) on how to use web3.js. Now let's tell our HTML file to import the web3.js library and specify on which server and port our client-node is. As seen before the default Python endpoint is `http://localhost:4000`. Hence your JS part in your HTML file should look somewhat similar to this:
 ```
 <script type="text/javascript" src="../dist/web3.js"></script>
 <script type="text/javascript">
@@ -55,7 +55,7 @@ How to use web3.js see [here](https://github.com/ethereum/web3.js/tree/master#us
 ```
 See [here](https://github.com/ethereum/web3.js/tree/master/example) for more examples.
 
-Now we opened our node to every listener and specified how our HTML file can listen to the open rpc-port, our HTML file should now be able using the respective default endpoint to connect to the client. But wait, most browsers won't allow this and returning an error similar to this (from the chrome browser):
+So now we opened our node to every listener and specified how our HTML file can listen to the open rpc-port, our HTML file should therefore be able, using the respective default endpoint, to connect to the client. But no, most browsers won't allow this and returning an error similar to this (from the chrome browser):
 
 _XMLHttpRequest cannot load http://localhost:4000/. Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. Origin 'http://localhost:8000' is therefore not allowed access._
 
@@ -63,7 +63,7 @@ Mozilla [writes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_contro
 > A resource makes a cross-origin HTTP request when it requests a resource from a different domain than the one which served itself. For example, an HTML page served from http://domain-a.com makes an <img> src request for http://domain-b.com/image.jpg. Many pages on the web today load resources like CSS stylesheets, images and scripts from separate domains. 
 > For security reasons, browsers restrict cross-origin HTTP requests initiated from within scripts.
 
-Well it's true we made by requesting data from http://localhost:8000 to the default endpoint (http://localhost:4000) we made a cross-origin HTTP request.
+Well it's true by requesting data from http://localhost:8000 to the default json-rpc endpoint (http://localhost:4000) we made a cross-origin HTTP request.
 
 To allow the cross-origin HTTP request we need to mitigate the possible sources to our node. This can be done using the `-c jsonrpc.corsdomain='http://localhost:8000'` command. Opening our node specifically to `http://localhost:8000`
 
@@ -83,10 +83,6 @@ Then one needs to link again the css-file in our html-file. This should look som
 
 </script>
 ```
-  
-Open a Python client using the `-c jsonrpc.corsdomain="http://localhost:8000"` option.
-
-Create HTML file 
 
 
 ### Example Application using JSON-RPC
