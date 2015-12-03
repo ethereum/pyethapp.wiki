@@ -47,9 +47,10 @@ See [here](https://github.com/ethereum/web3.js/tree/master#usage) on how to use 
 <script type="text/javascript" src="../dist/web3.js"></script>
 <script type="text/javascript">
 
-    var Web3 = require('web3');
-    var web3 = new Web3();
-    web3.setProvider(new web3.providers.HttpProvider("http://localhost:4000"));
+  if(typeof web3 !== 'undefined')
+    web3 = new Web3(web3.currentProvider);
+  else
+    web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:4000"));
 
 </script>
 ```
@@ -77,9 +78,10 @@ Then one needs to link again the css-file in our html-file. This should look som
 <script type="text/javascript" src="../dist/web3.js"></script>
 <script type="text/javascript">
 
-    var Web3 = require('web3');
-    var web3 = new Web3();
-    web3.setProvider(new web3.providers.HttpProvider("http://localhost:4000"));
+  if(typeof web3 !== 'undefined')
+    web3 = new Web3(web3.currentProvider);
+  else
+    web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:4000"));
 
 </script>
 ```
