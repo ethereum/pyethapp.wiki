@@ -28,7 +28,7 @@ After you did that you will automatically sync with the testnet. This step takes
 
 Having the advantages of a testnet in place, it only makes sense to start developing and deploying contracts on it.
 
-So let's implement an interface for the roulette-contract seen [here](https://github.com/howardpmarks/Dapps/blob/master/PyCasino/web3.js/roulette.sol).
+So let's implement an interface for the roulette-contract seen [here](https://github.com/howardpmarks/PyCasino/blob/master/contracts/roulette.txt).
 
 What we want to do in this example is to interact with our roulette-contract on the Blockchain via a HTML file using some browser. So the challenge becomes, how to close the bridge between this HTML file and the full node, for example the pyethapp node on our local machine.
 
@@ -55,6 +55,8 @@ See [here](https://github.com/ethereum/web3.js/tree/master#usage) on how to use 
 </script>
 ```
 See [here](https://github.com/ethereum/web3.js/tree/master/example) for more examples.
+
+Note to start a server hosting the HTML file one can just change to the directory of the HTML file and use the `python -m SimpleHTTPServer` command via the console. This host the contents of your HTML file on 'http://localhost:8000'.
 
 So now we opened our node to every listener and specified how our HTML file can listen to the open rpc-port, our HTML file should therefore be able, using the respective default endpoint, to connect to the client. But no, most browsers won't allow this and returning an error similar to this (from the chrome browser):
 
@@ -85,6 +87,4 @@ Then one needs to link again the css-file in our html-file. This should look som
 
 </script>
 ```
-
-
-### Example Application using JSON-RPC
+To see an example how such an interface could look like see [here](https://github.com/howardpmarks/PyCasino).
