@@ -1,18 +1,24 @@
+# Versions
+
+We're using the `bumpversion` utility to manage version numbers in the python projects. 
+Usually cutting a new release consists of increasing the version number then committing and tagging the change. 
+Those steps are consolidated into a single command with `bumpversion`.
+
+Use the following command to install `bumpversion` if you don't have it on your system yet:
 `pip install bumpversion` if not yet
 
-in repo root:
-`bumpversion patch` (or 'major' or 'minor')
+Execute the following in the repo root to update the version:
+`bumpversion patch` (or 'minor' or 'major')
 
-this will update setup.py and setup.cfg and commit. check with `git logs`
-
-`git push`
-`git push --tags`
-
-and since we have no travis automation yet:
-`make release` which will relsease a new package.
+this will update setup.py and setup.cfg, commit the changes and created a tag. 
+Ypu can view the result with `git log`.
 
 
+# Releases
 
+Releasing a new package to PyPI is automated through Travis CI. 
+A new release is automatically uploaded whenever a new tagged commit is detected that passes all tests.
 
+Therefore it is important to use the following command when pushing to Github to ensure tags are also uploaded:
 
-
+`git push && git push --tags`
