@@ -5,13 +5,15 @@ Usually cutting a new release consists of increasing the version number then com
 Those steps are consolidated into a single command with `bumpversion`.
 
 Use the following command to install `bumpversion` if you don't have it on your system yet:
-`pip install bumpversion` if not yet
+
+    pip install bumpversion
 
 Execute the following in the repo root to update the version:
-`bumpversion patch` (or 'minor' or 'major')
+
+    bumpversion patch  # (or 'minor' or 'major')
 
 this will update setup.py and setup.cfg, commit the changes and created a tag. 
-Ypu can view the result with `git log`.
+You can view the result with `git log`.
 
 
 # Releases
@@ -21,4 +23,4 @@ A new release is automatically uploaded whenever a new tagged commit is detected
 
 Therefore it is important to use the following command when pushing to Github to ensure tags are also uploaded:
 
-`git push && git push --tags`
+    git push && git push --tags
