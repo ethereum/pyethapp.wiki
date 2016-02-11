@@ -2,7 +2,7 @@
 
 Genesis file is a database file containing Genesis Block. It contains all the transactions from the Ether sale, and when a user inputs it into the client, it represents their decision to join the network under its terms: it is the first step to consensus.
 
-Genesis files for Frontier and Morten testnets are available [here](/ethereum/pyethapp/tree/develop/pyethapp/genesisdata) 
+Genesis files for Frontier and Morden testnets are available [here](/ethereum/pyethapp/tree/develop/pyethapp/genesisdata) 
 
 You can select which genesis to load by specifying `profile` parameter on pyethapp startup:
 
