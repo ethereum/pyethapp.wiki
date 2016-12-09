@@ -1,6 +1,6 @@
 # Getting Started with pyethapp
 
-This guide helps you getting the Ethereum Python client up and running. It is intended for users of UNIX-like operating systems. Unfortunately, Windows users are on their own for now.
+This guide helps you getting the Ethereum Python client up and running. It is intended for users of UNIX-like operating systems. Unfortunately, Windows users are on their own for now. (If you are using Windows 10 64bit consider using [Ubuntu on Windows](https://insights.ubuntu.com/2016/04/14/howto-ubuntu-on-windows-2/) - which is basically a Ubuntu user space and bash shell, which runs natively in a Windows 10 cmd.exe console. [More Info](https://insights.ubuntu.com/2016/03/30/ubuntu-on-windows-the-ubuntu-userspace-for-windows-developers/))
 
 There are two sources where you can install pyethapp from: the Python Package Index (PyPI) and GitHub. The version on PyPI is not regularly updated and severeley outdated at the moment. Therefore, we highly recommend installing from GitHub for the time being.
 
