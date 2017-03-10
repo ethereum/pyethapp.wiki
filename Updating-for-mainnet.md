@@ -19,9 +19,9 @@ Status of the project:
 - missing PV 62 (wip; not stable) https://github.com/ethereum/pyethapp/pull/176
 - client is slow (in general); hard to get through DoS
 - diverged branches: state_revamp vs develop; state_revamp doesn't work with pyethapp yet
-    - see [A pyethereum revamp-in-progress: "Purification", Consensus Abstraction, State Snapshots (ie. rapid sync time and an end to hard-fork technical debt) and more ](https://www.reddit.com/r/ethereum/comments/4r1k19/a_pyethereum_revampinprogress_purification/) for rationale for this work
-    - it makes sense for an EIP to be created to standard the JSON format for state snapshots
-    - [@cdetrio - Casey Detrio](https://github.com/cdetrio) has been talking to the ethereumjs guys about sharing that format
+    - see [A pyethereum revamp-in-progress: "Purification", Consensus Abstraction, State Snapshots (ie. rapid sync time and an end to hard-fork technical debt) and more ](https://www.reddit.com/r/ethereum/comments/4r1k19/a_pyethereum_revampinprogress_purification/) for rationale for the state_revamp work
+    - it makes sense for an EIP to be created to standard the JSON format for state snapshots which has come out of this work.
+    - [@cdetrio - Casey Detrio](https://github.com/cdetrio) has been talking to the ethereumjs guys about using that JSON format for their needs.  Parity also has some state snapshot format.
 - Jan has a node that passed DDos block but before state clean block
 - spurious dragon hf is on state_revamp
 - missing PV 63/fast sync: https://github.com/ethereum/pyethapp/issues/89
