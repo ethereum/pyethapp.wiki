@@ -2,14 +2,14 @@ PyEth call - Fri March 10, 2017
 
 The purpose of this call is to determine the technical and soft issues about getting the PyEth app running again with mainnet. 
 
-Participants:  
-    Vitalik  
-    Heiko  
-    Jan  
-    Konrad  
-    Piper  
-    Bob  
-    Shahan   
+Participants:
+- Vitalik Buterin (Ethereum Foundation)
+- Heiko Hees (Brainbot)
+- Jan Xie (Cryptape)
+- [@konradkonrad Konrad Feldmeier (Brainbot)](https://github.com/konradkonrad)
+- Piper Merriam (ConsenSys)
+- Bob Summerwill (ConsenSys and EEA)
+- Shahan Khatchadourian (ConsenSys and EEA)
   
 
 Status of the project:
