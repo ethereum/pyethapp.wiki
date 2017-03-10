@@ -1,15 +1,14 @@
-PyEth call - Fri March 10, 2017
-Participants:
-    Vitalik
-    Heiko
-    Jan
-    Konrad
-    Piper
-    Bob
-    Shahan
+PyEth call - Fri March 10, 2017 . 
+Participants:  
+    Vitalik . 
+    Heiko . 
+    Jan . 
+    Konrad . 
+    Piper . 
+    Bob . 
+    Shahan . 
     
-Status of the project
-
+Status of the project:
 - Homestead support is there
 - Moving towards Metropolis support, so there is something to test against
 - Casper, and consensus abstraction, are being worked on
@@ -25,11 +24,11 @@ Status of the project
 - used in general for reading keyfiles and generating pre-signed transactions
 - Konrad has a release of pyeth based on 'develop' branch that allows its use as a pypi installable library, though could use some refactoring to integrate new changes (from 'state_revamp' branch)
 
-Planned upcoming features
+Planned upcoming features:
 
 - windows support; problems secp256k1 + leveldb (secp256k1 issue was felt in C++ client too)
 
-Necessary changes to the architecture and project structure
+Necessary changes to the architecture and project structure:
 
 - extract solc stuff into extra library
 - strip out "extra stuff" (tbd)
@@ -42,7 +41,7 @@ Necessary changes to the architecture and project structure
 - Whisper, can be used to support "configurable privacy" as a way to transfer a message off-chain
 - not necessary to merge pv_62 with state_merge branch, since casper and consensus abstraction is not yet needed for public sync
 
-Next steps 
+Next steps: 
 
 Goal: move towards getting pyethapp to sync with the public chain; become "viable" client again
 Piper: make a blog post asking for comments/feedback on pyeth client since there are plans for it undergo dramatic changes
