@@ -1,12 +1,12 @@
-PyEth call - Fri March 10, 2017 . 
+PyEth call - Fri March 10, 2017  
 Participants:  
-    Vitalik . 
-    Heiko . 
-    Jan . 
-    Konrad . 
-    Piper . 
-    Bob . 
-    Shahan . 
+    Vitalik  
+    Heiko  
+    Jan  
+    Konrad  
+    Piper  
+    Bob  
+    Shahan   
     
 Status of the project:
 - Homestead support is there
