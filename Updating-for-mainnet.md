@@ -3,13 +3,13 @@ PyEth call - Fri March 10, 2017
 The purpose of this call is to determine the technical and soft issues about getting the PyEth app running again with mainnet. 
 
 Participants:
-- [@vbuterin - Vitalik Buterin (Ethereum Foundation)](https://github.com/vbuterin)
-- [@heikoheiko - Heiko Hees (Brainbot)](https://github.com/heikoheiko)
-- [@janx - Jan Xie (Cryptape)](https://github.com/janx)
-- [@konradkonrad - Konrad Feldmeier (Brainbot)](https://github.com/konradkonrad)
-- [@pipermerriam - Piper Merriam (ConsenSys)](https://github.com/pipermerriam)
-- [@bobsummerwill - Bob Summerwill (ConsenSys and EEA)](https://github.com/bobsummerwill)
-- [@shahankhatch - Shahan Khatchadourian (ConsenSys and EEA)(https://github.com/shahankhatch)
+- [@vbuterin](https://github.com/vbuterin) - Vitalik Buterin (Ethereum Foundation)
+- [@heikoheiko](https://github.com/heikoheiko) - Heiko Hees (Brainbot)
+- [@janx](https://github.com/janx) - Jan Xie (Cryptape)
+- [@konradkonrad](https://github.com/konradkonrad) - Konrad Feldmeier (Brainbot)
+- [@pipermerriam](https://github.com/pipermerriam) - Piper Merriam (ConsenSys)
+- [@bobsummerwill](https://github.com/bobsummerwill) - Bob Summerwill (ConsenSys and EEA)
+- [@shahankhatch](https://github.com/shahankhatch) - Shahan Khatchadourian (ConsenSys and EEA)
 
 Status of the project:
 - Homestead support is there
