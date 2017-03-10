@@ -5,8 +5,8 @@ The purpose of this call is to determine the technical and soft issues about get
 Participants:
 - [@vbuterin](https://github.com/vbuterin) - Vitalik Buterin (Ethereum Foundation)
 - [@heikoheiko](https://github.com/heikoheiko) - Heiko Hees (Brainbot)
-- [@janx](https://github.com/janx) - Jan Xie (Cryptape)
 - [@konradkonrad](https://github.com/konradkonrad) - Konrad Feldmeier (Brainbot)
+- [@janx](https://github.com/janx) - Jan Xie (Cryptape)
 - [@pipermerriam](https://github.com/pipermerriam) - Piper Merriam (ConsenSys)
 - [@bobsummerwill](https://github.com/bobsummerwill) - Bob Summerwill (ConsenSys and EEA)
 - [@shahankhatch](https://github.com/shahankhatch) - Shahan Khatchadourian (ConsenSys and EEA)
