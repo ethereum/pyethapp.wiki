@@ -36,7 +36,7 @@ Necessary changes to the architecture and project structure:
 - extract solc stuff into extra library
 - strip out "extra stuff" (tbd)
 - make it easier to integrate CI and add code linting to CI
-- there is progress on web3py, so perhaps remove overlap from pyethapp internals
+- there is progress on [web3py](https://github.com/pipermerriam/web3.py), so perhaps remove overlap from pyethapp internals
 - try to reduce dependencies on external utility apps
 - make the in-memory EVM lighter so that it is easier to test with
 - better documentation in order to be able to talk about breaking changes and how to modify/update the codebase
