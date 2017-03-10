@@ -7,7 +7,8 @@ Participants:
     Piper  
     Bob  
     Shahan   
-    
+  
+
 Status of the project:
 - Homestead support is there
 - Moving towards Metropolis support, so there is something to test against
