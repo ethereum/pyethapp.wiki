@@ -1,4 +1,7 @@
 PyEth call - Fri March 10, 2017  
+
+The purpose of this call is to determine the technical and soft issues about getting the PyEth app running again with mainnet. 
+
 Participants:  
     Vitalik  
     Heiko  
