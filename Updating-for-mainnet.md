@@ -44,10 +44,10 @@ Necessary changes to the architecture and project structure:
 
 Next steps: 
 
-Goal: move towards getting pyethapp to sync with the public chain; become "viable" client again
-Piper: make a blog post asking for comments/feedback on pyeth client since there are plans for it undergo dramatic changes
-Jan - merge state_revamp (pv 62) + pyethapp (develop branch), timeline unknown due to resource constraints
-Shahan: to relay fulltime+dedicate resourcing need to EEA/ConsenSys "python, network, Eth stack nice to have"
-Use pyethereum gitter as dedicated comms channel: https://gitter.im/ethereum/pyethereum
-Talk via email/comms to schedule next call in two weeks
+- Goal: move towards getting pyethapp to sync with the public chain; become "viable" client again
+- Piper: make a blog post asking for comments/feedback on pyeth client since there are plans for it undergo dramatic changes
+- Jan: merge state_revamp (pv 62) + pyethapp (develop branch), timeline unknown due to resource constraints
+- Shahan: to relay fulltime+dedicate resourcing need to EEA/ConsenSys "python, network, Eth stack nice to have"
+- Use pyethereum gitter as dedicated comms channel: https://gitter.im/ethereum/pyethereum
+- Talk via email/comms to schedule next call in two weeks
 
