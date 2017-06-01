@@ -1,22 +1,38 @@
 Participants: 
 
 Matthew English, ConsenSys
+
 Shahan Khatchadourian, ConsenSys
+
 Bob Summerwill, ConsenSys
+
 Herman Junge, ConsenSys
+
 Konrad
+
 Guiherme
+
 cdetrio
+
 Karl Floersch
+
 alex@brainbot
+
 Xin Wang
+
 jan@cryptape
+
 Ulrich Petri
 
+
 Agenda: 
+
 Would it be worth making a -dev release of pyeth*/devp2p so that people can run it against the mainnet easily?
+
 Mailing list creation for pyethapp/pyethereum dev discussions?
+
 Shall we make this a recurring call?
+
 Review Updating for mainnet to see what's been done and what's left to do
  
  
