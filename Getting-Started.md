@@ -9,7 +9,7 @@ In both cases, pyethapp will be installed in a virtual environment. While not re
 
 ## Prerequisites
 
-* [Python 2.7](https://www.python.org/) (2.6 should work as well, 2.5 doesn't work, 3.x might work at some point in the future)
+* [Python 2.7](https://www.python.org/) (2.6 should work as well, 2.5 doesn't work, 3.x should work as of https://blog.ethereum.org/2017/10/09/roundup-6/)
 * [Pip](https://pip.pypa.io/en/stable/) (included in Python versions 2.7.9 and greater)
 * [Git](https://git-scm.com/) (only for installation from GitHub)
 * [Virtualenv](https://virtualenv.pypa.io/en/latest/)
