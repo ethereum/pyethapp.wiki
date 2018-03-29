@@ -2,7 +2,7 @@
 
 Note: All links to the code are based on a fixed revision, so we can link line numbers. Code might have changed by now, nonetheless use these revisions when doing updates to this document.
 
-## Preconditons
+## Preconditions
 * the app was configured and started
 * all services registered
 * the discovery protocol discovered some nodes
